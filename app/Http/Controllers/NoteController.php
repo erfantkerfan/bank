@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Hekmatinasser\Verta\Verta;
-use Illuminate\Support\Facades\Auth;
 use App\User;
 use Illuminate\Http\Request;
 
@@ -20,14 +19,18 @@ class NoteController extends Controller
 
     public function user_note(Request $request)
     {
-        $user_id = strtok(basename(url()->previous()), '?');
+        $data = $request->validate([
+            'user_note' => 'present|nullable|string',
+            'user_id' => 'sometimes|required|integer|min:1',
+        ]);
 
-        if (($user_id) == 'home') {
-            $user_id = auth()->id();
+        $user = $request->user();
+        if (isset($data['user_id']) && (int) $data['user_id'] !== (int) $user->id) {
+            abort_unless($user->is_super_admin == 1, 403);
+            $user = User::query()->findOrFail($data['user_id']);
         }
 
-        $user = User::query()->findOrFail($user_id);
-        $user->user_note = $request->user_note;
+        $user->user_note = $data['user_note'];
         $user->user_note_date = Verta::now();
         $user->save();
 

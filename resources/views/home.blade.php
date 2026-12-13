@@ -300,7 +300,7 @@
                                     </div>
                                 </div>
 
-                                @if($permission==1)
+                                @if($permission==1 && auth()->user()->is_super_admin==1)
                                     <div class="form-group{{ $errors->has('is_proved') ? ' has-error' : '' }}">
                                         <label for="is_proved" class="control-label">:تایید شدن مدیریت</label>
                                         <div class="col-md-7">

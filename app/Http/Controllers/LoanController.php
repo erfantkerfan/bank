@@ -10,12 +10,20 @@ class LoanController extends Controller
 {
     public function confirm($id)
     {
-        $loan = Loan::query()->findOrFail($id);
-        $loan->is_proved = 1;
-        $loan->proved_by = auth()->user()->l_name;
-        $loan->save();
+        return DB::transaction(function () use ($id) {
+            $loan = Loan::query()->lockForUpdate()->findOrFail($id);
+            if ($loan->loan < 1) {
+                return redirect()->route('edit_loan_form', $loan)->withErrors([
+                    'loan' => __('validation.min.numeric', ['attribute' => 'loan', 'min' => 1]),
+                ]);
+            }
 
-        return redirect()->route('user_edit', ['id' => $loan->user->id]);
+            $loan->is_proved = 1;
+            $loan->proved_by = auth()->user()->l_name;
+            $loan->save();
+
+            return redirect()->route('user_edit', ['id' => $loan->user_id]);
+        });
     }
 
     public function delete($id)
@@ -45,59 +53,30 @@ class LoanController extends Controller
 
     public function create(Request $request)
     {
-        $input = $request->all();
-        if ($input["loan"] != null) {
-            $input["loan"] = str_replace(",", "", $input["loan"]);
-        }
-        $request->replace((array)$input);
+        $user = $request->user();
+        $account = basename(url()->previousPath('/home'));
+        $userId = $account === 'home' ? $user->id : $account;
+        abort_if($user->is_super_admin != 1 && $user->id != $userId, 403);
 
-        $proved_by = null;
-        if ($request->is_proved == 1) {
-            $proved_by = auth()->user()->l_name;
-        };
-
-        $user_id = strtok(basename(url()->previous()), '?');
-
-        if (($user_id) == 'home') {
-            $user_id = auth()->id();
-        }
-
-        if (auth()->user()->is_super_admin == 0 && auth()->id() != $user_id) {
-            abort(500);
-        };
-
-        if (($request->has('is_proved'))) {
-            $is_proved = $request->is_proved;
-        } else {
-            $is_proved = 0;
-        }
-
-        $creator = auth()->user()->f_name . ' ' . auth()->user()->l_name;
-
-        $date_time = verta();
-
-        $this->Validate($request, [
-            'loan' => 'nullable|integer',
-            'description' => 'nullable|string',
+        $data = $this->validateLoan($request, [
             'is_proved' => 'nullable|boolean',
-            'force' => 'boolean',
             'request_date' => 'string',
         ]);
+        $approved = $user->is_super_admin == 1 && $request->boolean('is_proved');
 
         Loan::create([
-            'user_id' => $user_id,
-            'date_time' => $date_time,
-            'is_proved' => $is_proved,
-            'proved_by' => $proved_by,
-            'loan' => $request['loan'],
-            'description' => $request['description'],
-            'force' => $request['force'],
-            'request_date' => $request['request_date'],
-            'creator' => $creator,
+            'user_id' => $userId,
+            'date_time' => verta(),
+            'is_proved' => $approved,
+            'proved_by' => $approved ? $user->l_name : null,
+            'loan' => $data['loan'],
+            'description' => $data['description'] ?? null,
+            'force' => $data['force'] ?? false,
+            'request_date' => $data['request_date'] ?? null,
+            'creator' => $user->f_name . ' ' . $user->l_name,
         ]);
 
         return back();
-
     }
 
     public function show_edit($id)
@@ -114,27 +93,34 @@ class LoanController extends Controller
             $loan->proved_by = auth()->user()->f_name . ' ' . auth()->user()->l_name;
         }
 
-        $input = $request->all();
-        if ($input["loan"] != null) {
-            $input["loan"] = str_replace(",", "", $input["loan"]);
-        }
-        $request->replace((array)$input);
-
-        $this->Validate($request, [
-            'loan' => 'nullable|integer',
-            'description' => 'nullable|string',
+        $data = $this->validateLoan($request, [
             'note' => 'nullable|string',
             'request_date' => 'nullable|string',
         ]);
 
-        $loan->loan = $request->loan;
-        $loan->description = $request->description;
-        $loan->note = $request->note;
-        $loan->force = $request->force;
-        $loan->request_date = $request->request_date;
+        $loan->loan = $data['loan'];
+        $loan->description = $data['description'] ?? null;
+        $loan->note = $data['note'] ?? null;
+        $loan->force = $data['force'] ?? $loan->force;
+        $loan->request_date = $data['request_date'] ?? null;
 
         $loan->save();
 
         return redirect(route('user', ['id' => $loan->user_id]));
+    }
+
+    private function validateLoan(Request $request, array $rules): array
+    {
+        $amount = $request->input('loan');
+        if (is_string($amount)) {
+            $request->merge(['loan' => str_replace(',', '', $amount)]);
+        }
+
+        return $request->validate([
+            'loan' => 'bail|required|integer|min:1',
+            'description' => 'nullable|string',
+            'force' => 'boolean',
+            ...$rules,
+        ]);
     }
 }

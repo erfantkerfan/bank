@@ -6,7 +6,7 @@ use App\Payment;
 use Carbon\Carbon;
 use App\Onlinepayment;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Shetabit\Multipay\Invoice;
 use Shetabit\Payment\Facade\Payment as ZPayment;
@@ -27,28 +27,28 @@ class PaymentController extends Controller
 
     public function delete($id)
     {
-        $payment = Payment::query()->findOrFail($id);
-        if (auth()->user()->is_super_admin != 1 && ($payment->user_id != auth()->id() || $payment->isproved != 0)) {
-            abort(403);
-        }
+        DB::transaction(function () use ($id) {
+            $payment = Payment::query()->lockForUpdate()->findOrFail($id);
+            $user = auth()->user();
+            if ($user->is_super_admin != 1) {
+                if ($payment->user_id != $user->id || $payment->is_proved != 0) {
+                    abort(403);
+                }
 
-        $currentTime = Carbon::now();
-        $currentTime->modify('-120 minutes');
-        if ($payment->updated_at >= $currentTime && auth()->user()->is_super_admin != 1) {
-            $alert = 'امکان حذف پرداخت ها به علت بررسی وضعیت تراکنش های آنلاین تا 2 ساعت بعد از ثبت ممکن نیست.
+                $currentTime = Carbon::now()->subHours(2);
+                if ($payment->updated_at >= $currentTime) {
+                    $alert = 'امکان حذف پرداخت ها به علت بررسی وضعیت تراکنش های آنلاین تا 2 ساعت بعد از ثبت ممکن نیست.
                 '.$currentTime->diffInMinutes($payment->updated_at).'
                 دقیقه دیگر اقدام به حذف کنید.
                 ';
-            Session::flash('alert', (string) $alert);
+                    Session::flash('alert', (string) $alert);
+                    return;
+                }
+            }
 
-            return back();
-        }
-
-        if (count($payment->onlinepayment)) {
-            $onlinepayment = Onlinepayment::query()->findOrFail($payment->onlinepayment->first()->id);
-            $onlinepayment->delete();
-        }
-        $payment->delete();
+            $payment->onlinepayment()->first()?->delete();
+            $payment->delete();
+        });
 
         return redirect()->back();
     }

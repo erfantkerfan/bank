@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Loan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class LoanController extends Controller
 {
@@ -20,12 +20,17 @@ class LoanController extends Controller
 
     public function delete($id)
     {
-        $loan = Loan::query()->findOrFail($id);
-        if (auth()->user()->is_super_admin == 1 || ($loan->user_id==auth()->id() && $loan->isproved==0)) {
+        DB::transaction(function () use ($id) {
+            $loan = Loan::query()->lockForUpdate()->findOrFail($id);
+            $user = auth()->user();
+            if ($user->is_super_admin != 1 && ($loan->user_id != $user->id || $loan->is_proved != 0)) {
+                abort(403);
+            }
+
             $loan->delete();
-            return redirect()->back();
-        }
-        abort(403);
+        });
+
+        return redirect()->back();
     }
 
     public function forcedelete($id)

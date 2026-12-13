@@ -28,12 +28,13 @@ class UserExport implements FromView, WithEvents, ShouldAutoSize, WithStyles
         $user = User::query()->findOrFail($id);
         $date = Verta::now();
         $payments = $user->Payment()->OrderByDesc('date_time')->get();
-        $tote = $user->Payment()->sum('payment');
-        $sum = 0;
+        $balance = $payments->where('is_proved', 1)->sum('payment');
         foreach ($payments as $payment) {
             $payment->sum = $payment->payment_cost + $payment->loan_payment_force + $payment->loan_payment + $payment->payment;
-            $payment->momentary = ($payment->is_proved ? $tote - $sum : $tote);
-            $sum = ($payment->is_proved ? $payment->payment : 0) + $sum;
+            $payment->momentary = $balance;
+            if ($payment->is_proved) {
+                $balance -= $payment->payment;
+            }
         }
 //        Controller::NumberFormat($payments);
         $loans = User::query()->findOrFail($id)->Loan()->OrderByDesc('date_time')->get();
@@ -53,7 +54,7 @@ class UserExport implements FromView, WithEvents, ShouldAutoSize, WithStyles
         ];
     }
 
-    public function styles(Worksheet $sheet)
+    public function styles(Worksheet $sheet): array
     {
         return [
             'A1:Z900' => [

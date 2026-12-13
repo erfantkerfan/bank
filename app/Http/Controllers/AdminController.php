@@ -8,6 +8,8 @@ use App\Payment;
 use App\User;
 use Illuminate\Http\Request;
 use Hekmatinasser\Verta\Verta;
+use RuntimeException;
+use SplFileObject;
 
 class AdminController extends Controller
 {
@@ -129,10 +131,27 @@ class AdminController extends Controller
 
     public function database()
     {
-        $filename = storage_path('app/public/Mysql_Backup_Ghaem.sql');
-        if (!file_exists($filename)) {
-            abort(500);
-        }
-        return response()->download($filename);
+        $name = 'Mysql_Backup_Ghaem.sql';
+        $path = storage_path('app/public/'.$name);
+        abort_unless(is_file($path) && is_readable($path), 503, 'Database backup unavailable.');
+
+        $backup = new SplFileObject($path, 'rb');
+        $size = $backup->fstat()['size'];
+        abort_if($size === 0, 503, 'Database backup is empty.');
+
+        return response()->streamDownload(static function () use ($backup) {
+            while (!$backup->eof()) {
+                $chunk = $backup->fread(64 * 1024);
+                if ($chunk === false) {
+                    throw new RuntimeException('Could not read the database backup.');
+                }
+                echo $chunk;
+            }
+        }, $name, [
+            'Content-Type' => 'application/octet-stream',
+            'Content-Length' => (string) $size,
+            'Cache-Control' => 'private, no-store',
+            'X-Accel-Buffering' => 'no',
+        ]);
     }
 }

@@ -36,7 +36,6 @@ Route::middleware(['logindate'])->group(function () {
     Route::Post('/login',[LoginController::class, 'login']);
     Route::Post('/logout',[LoginController::class, 'logout'])->name('logout');
     Route::get('/verify',[PaymentController::class, 'verify'])->name('verify');
-    Route::get('/unverified',[PaymentController::class, 'unverified'])->name('unverified');
     Route::middleware(['auth'])->group(function () {
         Route::get('/home',[HomeController::class, 'index'])->name('home');
         Route::middleware(EnsureActiveAccount::class)->group(function () {
@@ -72,6 +71,7 @@ Route::middleware(['logindate'])->group(function () {
         Route::get('/expense',[ExpenseController::class, 'index'])->name('expense');
     });
     Route::middleware(['auth','SuperAdminAuth'])->group(function () {
+        Route::post('/unverified',[PaymentController::class, 'unverified'])->name('unverified');
         Route::get('/database',[AdminController::class, 'database'])->name('database');
         Route::get('/config',[ConfigController::class, 'show'])->name('config');
         Route::delete('/config',[ConfigController::class, 'delete']);

@@ -30,8 +30,7 @@ class Kernel extends ConsoleKernel
             ->dailyAt('2:00')
             ->timezone('Asia/Tehran');
 
-        $schedule->call('App\Http\Controllers\PaymentController@unverified')
-            ->hourly();
+        $schedule->command('payments:reconcile')->hourly();
     }
 
     /**

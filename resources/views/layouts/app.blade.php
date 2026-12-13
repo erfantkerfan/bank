@@ -65,11 +65,6 @@
 
                                     <a href="{{ route('register') }}">ثبت اطلاعات عضو</a>
 
-                                    <a href="{{ route('unverified') }}" onclick="return confirm(
-                                        'فرآیند به طور اتوماتیک هر ساعت انجام میشود، دستی انجام شود؟' +
-                                         '    تا حد امکان دستی انجام نشود'
-                                    )">تایید تراکنش های زرین پال</a>
-
                                     <a href="{{ route('database') }}" onclick="return confirm('آیا از دانلود دیتابیس اطمینان دارید؟')" >
                                         <span class="glyphicon glyphicon-download-alt"></span>
                                         دانلود دیتابیس
@@ -192,6 +187,14 @@
 
                                     <a href="#">{{Request::getClientIp()}}:IP<span class="glyphicon glyphicon-map-marker"></span></a>
 
+                                    @if (Auth::user()->is_super_admin == 1)
+                                        <form method="POST" action="{{ route('unverified') }}"
+                                              onsubmit="return confirm('فرآیند به طور اتوماتیک هر ساعت انجام می‌شود. دستی انجام شود؟')">
+                                            @csrf
+                                            <button type="submit" class="btn btn-link">تایید تراکنش های زرین پال</button>
+                                        </form>
+                                    @endif
+
                                     <a href="{{route('setpassword_form')}}" style="color: green">تغییر رمز عبور</a>
 
                                     <a style="color: red" href="{{ route('logout') }}"
@@ -213,6 +216,9 @@
         </div>
     </nav>
     
+        @if (session()->has('reconciliation_status'))
+            <div class="alert alert-info text-center" role="status" dir="rtl">{{ session('reconciliation_status') }}</div>
+        @endif
         @yield('content')
         <script src="{{ asset('js/jquery-1.11.0.min.js') }}"></script>
         <script src="{{ asset('js/autoNumeric-1.9.18.js') }}"></script>

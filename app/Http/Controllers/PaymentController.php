@@ -7,7 +7,9 @@ use Carbon\Carbon;
 use App\Onlinepayment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Shetabit\Multipay\Invoice;
 use Shetabit\Payment\Facade\Payment as ZPayment;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
@@ -195,37 +197,12 @@ class PaymentController extends Controller
 
     public function unverified()
     {
-        $response = Http::post(config('payment.drivers.zarinpal.unverifiedApiPurchaseUrl'), [
-            'merchant_id' => config('payment.drivers.zarinpal.merchantId'),
-        ]);
-        $alert = 'تراکنش تایید نشده ای از سمت زرین پال اعلام نشد';
-        if(
-            $response->successful() &&
-            isset(json_decode($response->body())->data) &&
-            json_decode($response->body())->data->code == 100 &&
-            !empty(json_decode($response->body())->data->authorities)
-        ){
-            foreach (json_decode($response->body())->data->authorities as $pay) {
-                $auth_number = str_pad($pay->authority, 36, '0', STR_PAD_LEFT);
-                $onlinepayment = Onlinepayment::where('authority', '=', $auth_number)->withTrashed()->firstOrFail();
-                try {
-                    $receipt = ZPayment::amount(($onlinepayment->amount) / 10)->transactionId($onlinepayment->authority)->verify();
-                } catch (InvalidPaymentException $exception) {
-                    continue;
-                }
-                $onlinepayment->refid = $receipt->getReferenceId();
-                $onlinepayment->deleted_at = null;
-                $onlinepayment->save();
-                $payment = Payment::where('id', '=', $onlinepayment->payment_id)->first();
-                $payment->is_proved = 1;
-                $payment->proved_by = $receipt->getReferenceId();
-                $payment->save();
-            }
-            $alert = 'لیست تراکنش ها به رو رسانی شد';
-        }
+        abort_unless(Cache::add('zarinpal:manual-reconciliation', true, 60), 429, '', ['Retry-After' => '60']);
 
-        Session::flash('alert', (string) $alert);
-        return back();
+        $output = new BufferedOutput();
+        Artisan::call('payments:reconcile', [], $output);
+
+        return back()->with('reconciliation_status', trim($output->fetch()));
     }
 
     public function show_edit($id)

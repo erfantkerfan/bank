@@ -100,7 +100,7 @@
             </div>
         </div>
 
-        @if($user->active==1)
+        @if($user->active == 1 && auth()->user()->active == 1)
             <div class="col-md-5">
                 <div class="panel panel-primary">
 
@@ -512,35 +512,40 @@
         <div class="col-md-3">
             <div class="panel panel-primary">
                 <a data-toggle="collapse" href="#collapse3">
-                    <div class="panel-heading text-center">درج پیام به مدیریت</div>
+                    <div class="panel-heading text-center">{{ $user->is(auth()->user()) ? 'درج پیام به مدیریت' : 'پیام عضو به مدیریت' }}</div>
                 </a>
 
                 <div id="collapse3" class="panel-collapse collapse">
                     <div class="panel-body bg-success">
-                        <form class="form" method="POST" action="{{ route('user_note') }}">
-                            {{ csrf_field() }}
+                        @if($user->is(auth()->user()) || auth()->user()->is_super_admin == 1)
+                            <form class="form" method="POST" action="{{ route('user_note') }}">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
 
-                            <div class="form-group{{ $errors->has('user_note') ? ' has-error' : '' }}">
-                                <div class="col-md-12">
-                                    <textarea dir="rtl" style="resize: vertical" class="form-control form-group"
-                                              name="user_note" rows="7" autofocus>{{ $user->user_note }}</textarea>
+                                <div class="form-group{{ $errors->has('user_note') ? ' has-error' : '' }}">
+                                    <div class="col-md-12">
+                                        <textarea dir="rtl" style="resize: vertical" class="form-control form-group"
+                                                  name="user_note" rows="7" autofocus>{{ $user->user_note }}</textarea>
 
-                                    @if ($errors->has('user_note'))
-                                        <span class="help-block">
-                                    <strong>{{ $errors->first('user_note') }}</strong>
-                                </span>
-                                    @endif
+                                        @if ($errors->has('user_note'))
+                                            <span class="help-block">
+                                        <strong>{{ $errors->first('user_note') }}</strong>
+                                    </span>
+                                        @endif
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="form-group">
-                                <div>
-                                    <button type="submit" class="btn btn-primary">
-                                        ثبت پیام
-                                    </button>
+                                <div class="form-group">
+                                    <div>
+                                        <button type="submit" class="btn btn-primary">
+                                            ثبت پیام
+                                        </button>
+                                    </div>
                                 </div>
-                            </div>
-                        </form>
+                            </form>
+                        @else
+                            <div dir="rtl" style="white-space: pre-wrap">{{ $user->user_note }}</div>
+                        @endif
                     </div>
                 </div>
             </div>

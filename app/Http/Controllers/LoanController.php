@@ -54,9 +54,6 @@ class LoanController extends Controller
     public function create(Request $request)
     {
         $user = $request->user();
-        $account = basename(url()->previousPath('/home'));
-        $userId = $account === 'home' ? $user->id : $account;
-        abort_if($user->is_super_admin != 1 && $user->id != $userId, 403);
 
         $data = $this->validateLoan($request, [
             'is_proved' => 'nullable|boolean',
@@ -65,7 +62,7 @@ class LoanController extends Controller
         $approved = $user->is_super_admin == 1 && $request->boolean('is_proved');
 
         Loan::create([
-            'user_id' => $userId,
+            'user_id' => $request->attributes->get('financial_account_id'),
             'date_time' => verta(),
             'is_proved' => $approved,
             'proved_by' => $approved ? $user->l_name : null,

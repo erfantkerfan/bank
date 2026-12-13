@@ -33,16 +33,6 @@ class RequestController extends Controller
         }
         $request->replace((array)$input);
 
-        $user_id = strtok(basename(url()->previous()), '?');
-
-        if (($user_id) == 'home') {
-            $user_id = auth()->id();
-        }
-
-        if (auth()->user()->is_super_admin == 0 && auth()->id() != $user_id) {
-            abort(500);
-        };
-
         $creator = auth()->user()->f_name . ' ' . auth()->user()->l_name;
 
         $this->Validate($request, [
@@ -52,7 +42,7 @@ class RequestController extends Controller
         ]);
 
         \App\Request::create([
-            'user_id' => $user_id,
+            'user_id' => $request->attributes->get('financial_account_id'),
             'type' => $request['type'],
             'fee' => $request['fee'],
             'description' => $request['description'],

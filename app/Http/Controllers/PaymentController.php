@@ -76,14 +76,6 @@ class PaymentController extends Controller
         switch ($request->online_payment) {
             #TODO: make separate routes for this switches
             case '0':
-                $user_id = strtok(basename(url()->previous()), '?');
-                if (($user_id) == 'home') {
-                    $user_id = auth()->id();
-                }
-                if (auth()->user()->is_super_admin == 0 && auth()->id() != $user_id) {
-                    abort(500);
-                }
-
                 $is_proved = 0;
                 if (($request->has('is_proved')) && auth()->user()->is_super_admin == 1) {
                     $is_proved = $request->is_proved;
@@ -109,7 +101,7 @@ class PaymentController extends Controller
 
 
                 Payment::create([
-                    'user_id' => $user_id,
+                    'user_id' => $request->attributes->get('financial_account_id'),
                     'date_time' => $date_time,
                     'is_proved' => $is_proved,
                     'proved_by' => $proved_by,

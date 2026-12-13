@@ -26,6 +26,7 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\RequestController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\UserController;
+use App\Http\Middleware\EnsureActiveAccount;
 use Illuminate\Support\Facades\Route;
 //TODO: php artisan check:blade_queries use view:composer
 //TODO: update blade errors artisan vendor:publish --tag=laravel-errors
@@ -38,13 +39,15 @@ Route::middleware(['logindate'])->group(function () {
     Route::get('/unverified',[PaymentController::class, 'unverified'])->name('unverified');
     Route::middleware(['auth'])->group(function () {
         Route::get('/home',[HomeController::class, 'index'])->name('home');
-        Route::post('/payment/create',[PaymentController::class, 'create'])->name('payment_create');
-        Route::post('/loan/create',[LoanController::class, 'create'])->name('loan_create');
+        Route::middleware(EnsureActiveAccount::class)->group(function () {
+            Route::post('/payment/create',[PaymentController::class, 'create'])->name('payment_create');
+            Route::post('/loan/create',[LoanController::class, 'create'])->name('loan_create');
+            Route::post('/request/create',[RequestController::class, 'create'])->name('request_create');
+        });
         Route::post('/user_note',[NoteController::class, 'user_note'])->name('user_note');
         Route::get('/loan/delete/{id}',[LoanController::class, 'delete'])->name('loan_delete');
         Route::get('/payment/delete/{id}',[PaymentController::class, 'delete'])->name('payment_delete');
         Route::get('/request/delete/{id}',[RequestController::class, 'delete'])->name('request_delete');
-        Route::post('/request/create',[RequestController::class, 'create'])->name('request_create');
         Route::get('/export/all/{id}/',[ExportController::class, 'full'])->name('full_export');
         Route::get('/setpassword',[UserController::class, 'setpasswordform'])->name('setpassword_form');
         Route::post('/setpassword',[UserController::class, 'setpassword'])->name('setpassword');

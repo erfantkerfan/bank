@@ -4,6 +4,6 @@
     @csrf
     @method('DELETE')
     <button type="submit" class="btn btn-link btn-xs" aria-label="حذف">
-        <span class="glyphicon glyphicon-trash" style="color:red" aria-hidden="true"></span>
+        <x-icon name="trash-fill" style="color:red" />
     </button>
 </form>

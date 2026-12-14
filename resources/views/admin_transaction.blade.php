@@ -16,12 +16,12 @@
                                     بدهی قرض الحسنه جاری ضروری
                                     <a href="{{ route('admin_transaction',array('sort'=>'debt_force')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'debt_force')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -29,12 +29,12 @@
                                     قرض الحسنه جاری ضروری
                                     <a href="{{ route('admin_transaction',array('sort'=>'loan_force')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loan_force')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -42,12 +42,12 @@
                                     بدهی قرض الحسنه جاری عادی
                                     <a href="{{ route('admin_transaction',array('sort'=>'debt')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'debt')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -55,12 +55,12 @@
                                     قرض الحسنه جاری عادی
                                     <a href="{{ route('admin_transaction',array('sort'=>'loan')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loan')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -68,12 +68,12 @@
                                     مجموع امتیاز پرداخت به موقع
                                     <a href="{{ route('admin_transaction',array('sort'=>'delays')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'delays')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -81,12 +81,12 @@
                                     کل پرداخت بابت هزینه های صندوق
                                     <a href="{{ route('admin_transaction',array('sort'=>'payments_cost')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'payments_cost')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -94,12 +94,12 @@
                                     کل بدهی
                                     <a href="{{ route('admin_transaction',array('sort'=>'debt_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'debt_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -107,12 +107,12 @@
                                     کل قرض الحسنه دریافتی
                                     <a href="{{ route('admin_transaction',array('sort'=>'loans_all_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loans_all_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -120,12 +120,12 @@
                                     کل قرض الحسنه ضروری دریافتی
                                     <a href="{{ route('admin_transaction',array('sort'=>'loans_force_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loans_force_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -133,12 +133,12 @@
                                     کل قرض الحسنه عادی دریافتی
                                     <a href="{{ route('admin_transaction',array('sort'=>'loans_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loans_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -146,12 +146,12 @@
                                     سرمایه
                                     <a href="{{ route('admin_transaction',array('sort'=>'payments')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'payments')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -159,12 +159,12 @@
                                     شماره حساب
                                     <a href="{{ route('admin_transaction') }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes-alt"></span>
+                                            <x-icon name="sort-down" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export') }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-file"></span>
+                                            <x-icon name="file-earmark-fill" />
                                         </button>
                                     </a>
                                 </th>

@@ -188,11 +188,11 @@
 
                 <!-- Left and right controls -->
                 <a class="carousel-control-prev" href="#myCarousel" data-bs-slide="prev">
-                    <span class="glyphicon glyphicon-chevron-left"></span>
+                    <x-icon name="chevron-left" />
                     <span class="visually-hidden">قبلی</span>
                 </a>
                 <a class="carousel-control-next" href="#myCarousel" data-bs-slide="next">
-                    <span class="glyphicon glyphicon-chevron-right"></span>
+                    <x-icon name="chevron-right" />
                     <span class="visually-hidden">بعدی</span>
                 </a>
             </div>
@@ -215,7 +215,7 @@
         <footer class="footer">
             <strong>
                 طراحی توسط
-                <span class="glyphicon glyphicon-copyright-mark"></span>
+                <x-icon name="c-circle" />
                 <button type="button" class="btn btn-primary btn-xs" data-bs-toggle="modal" data-bs-target="#Erfan_Gholizade">عرفان قلی زاده</button>
                 نسخه
                 {{config('app.version')}}

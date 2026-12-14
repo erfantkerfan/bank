@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('head')
-    <link rel="stylesheet" href="{{ asset('css/persian-datepicker.min.css') }}"/>
+    <link rel="stylesheet" href="{{ asset('vendor/jalalidatepicker-1.0.0/jalalidatepicker.min.css') }}"/>
 @endsection
 
 @section('content')
@@ -449,5 +449,5 @@
 @endsection
 
 @section('js')
-    @include('layouts.datepicker', ['format' => 'YYYY/MM/DD'])
+    @include('layouts.datepicker', ['separator' => '/'])
 @endsection

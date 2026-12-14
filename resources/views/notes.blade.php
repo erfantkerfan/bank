@@ -26,7 +26,7 @@
                         <th class="text-center">
                             <a href="{{route('user_edit',['id' => $user->id])}}">
                                 <button type="button" class="btn btn-default">
-                                    <span class="glyphicon glyphicon-cog" style="color:darkblue"></span>
+                                    <x-icon name="gear-fill" style="color:darkblue" />
                                 </button>
                             </a>
                         </th>

@@ -14,14 +14,14 @@
                         <th class="text-center">
                             پرداخت اخیر
                             <a data-bs-toggle="tooltip" title="کاربر در ۳۰ روز اخیر پرداختی داشته است">
-                                <span class="glyphicon glyphicon-question-sign"></span>
+                                <x-icon name="question-circle-fill" />
                             </a>
                         </th>
                         <th class="text-center">شماره چک</th>
                         <th class="text-center">
                             <a href="{{ route('normal_instalments',array('sort'=>'loan_row')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <span class="glyphicon glyphicon-sort-by-attributes"></span>
+                                    <x-icon name="sort-up" />
                                 </button>
                             </a>
                             شماره ردیف
@@ -29,7 +29,7 @@
                         <th class="text-center">
                             <a href="{{ route('normal_instalments',array('sort'=>'end_date')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <span class="glyphicon glyphicon-sort-by-attributes"></span>
+                                    <x-icon name="sort-up" />
                                 </button>
                             </a>
                             تاریخ پایان اقساط
@@ -37,7 +37,7 @@
                         <th class="text-center">
                             <a href="{{ route('normal_instalments',array('sort'=>'start_date')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <span class="glyphicon glyphicon-sort-by-attributes"></span>
+                                    <x-icon name="sort-up" />
                                 </button>
                             </a>
                             تاریخ شروع اقساط
@@ -47,7 +47,7 @@
                         <th class="text-center">
                             <a href="{{ route('normal_instalments',array('sort'=>'acc_id')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <span class="glyphicon glyphicon-sort-by-attributes"></span>
+                                    <x-icon name="sort-up" />
                                 </button>
                             </a>
                             #
@@ -60,7 +60,7 @@
                         <th class="text-center">
                             <a href="{{route('user_edit',['id' => $user->id])}}">
                                 <button type="button" class="btn btn-default">
-                                    <span class="glyphicon glyphicon-cog" style="color:darkblue"></span>
+                                    <x-icon name="gear-fill" style="color:darkblue" />
                                 </button>
                             </a>
                         </th>
@@ -70,9 +70,9 @@
                         </th>
                         <th class="text-center">
                             @if (count($user->recentPayments))
-                                <span class="glyphicon glyphicon-ok" style="color:green"></span>
+                                <x-icon name="check-lg" style="color:green" />
                             @else
-                                <span class="glyphicon glyphicon-remove" style="color:red"></span>
+                                <x-icon name="x-lg" style="color:red" />
                             @endif
                         </th>
                         <th class="text-center">{{$user->cheque}}</th>

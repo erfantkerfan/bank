@@ -8,8 +8,7 @@
                 <div class="text-center col-md-6 col-md-offset-3">
                     <div class="alert alert-success alert-dismissible show" role="alert">
                         <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
-                        <span class="glyphicon glyphicon-remove-circle float-end red">
-                        </span>
+                        <x-icon name="x-circle" class="float-end red" />
                         </a>
                         <h4 class="alert-heading">پیام سیستم:</h4>
                         <p>{{Session::get('alert')}}</p>
@@ -32,10 +31,10 @@
                 @elseif($permission==0)
                     {{$user->f_name.' '.$user->l_name}}
                 @endif
-                <span class="glyphicon glyphicon glyphicon-minus"></span>
+                <x-icon name="dash-lg" />
                 شماره حساب:
                 {{$user->acc_id}}
-                <span class="glyphicon glyphicon glyphicon-minus"></span>
+                <x-icon name="dash-lg" />
                 آخرین ورود:
                 {{Str::replaceArray(' ',['   '],str_replace('-','/',$user->old_login))}}
                 @if($permission==1 && isset($next_user))
@@ -51,7 +50,7 @@
                 @if (!is_null($user->instalment_force))
                     <div class="alert alert-warning alert-dismissible">
                         <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
-                            <span class="glyphicon glyphicon-remove-sign"></span>
+                            <x-icon name="x-circle-fill" />
                         </a>
                         مبلغ اقساط قابل پرداخت (ضروری):
                         <strong> {{number_format($user->instalment_force)}} </strong>
@@ -69,7 +68,7 @@
                 @if (!is_null($user->instalment))
                     <div class="alert alert-warning alert-dismissible">
                         <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
-                            <span class="glyphicon glyphicon-remove-sign"></span>
+                            <x-icon name="x-circle-fill" />
                         </a>
                         مبلغ اقساط قابل پرداخت (عادی):
                         <strong> {{number_format($user->instalment)}} </strong>
@@ -87,7 +86,7 @@
                 @if (!is_null($user->note))
                     <div dir="rtl" class="alert alert-info alert-dismissible text-center">
                         <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
-                            <span class="glyphicon glyphicon-remove-sign"></span>
+                            <x-icon name="x-circle-fill" />
                         </a>
                         <span style="color:rgb(65, 150, 19)">
                             پیام مدیریت صندوق برای شما در تاریخ
@@ -220,7 +219,7 @@
                                     </button>
 
                                     <button name="online_payment" value="1" type="submit" class="btn btn-success disabled">
-                                        <span class="glyphicon glyphicon-shopping-cart"></span>
+                                        <x-icon name="cart-fill" />
                                         پرداخت اینترنتی
                                     </button>
                                     </span>
@@ -640,8 +639,7 @@
                             <th class="text-center">حذف پرداخت</th>
                             <th class="text-center">تایید توسط</th>
                             <th class="text-center"><a data-bs-toggle="tooltip"
-                                                       title="امتیاز  پرداخت به موقع - منفی به معنای تاخیر است"><span
-                                            class="glyphicon glyphicon-question-sign"></span></a>امتیاز
+                                                       title="امتیاز  پرداخت به موقع - منفی به معنای تاخیر است"><x-icon name="question-circle-fill" /></a>امتیاز
                             </th>
                             <th class="text-center">توضیحات مدیر</th>
                             <th class="text-center">توضیحات</th>
@@ -669,7 +667,7 @@
                                     </th>
                                     <th class="text-center small">
                                         <a href="{{ route('edit_payment_form',['id'=>$payment->id]) }}">
-                                            <span class="glyphicon glyphicon-pencil" style="color:#6f42c1"></span>
+                                            <x-icon name="pencil-fill" style="color:#6f42c1" />
                                         </a>
                                     </th>
                                 @endif
@@ -700,7 +698,7 @@
                                 @if ($payment->payment_cost && $payment->payment_cost != 0)
                                 <th class="text-center">
                                     <a data-bs-toggle="tooltip" title="هزینه صندوق {{$payment->payment_cost}}">
-                                        <span class="glyphicon glyphicon-question-sign"></span>
+                                        <x-icon name="question-circle-fill" />
                                     </a>{{$payment->sum}}
                                 </th>
                                 @else
@@ -759,7 +757,7 @@
                                     </th>
                                     <th class="text-center small">
                                         <a href="{{ route('edit_loan_form',['id'=>$loan->id]) }}">
-                                            <span class="glyphicon glyphicon-pencil" style="color:#6f42c1"></span>
+                                            <x-icon name="pencil-fill" style="color:#6f42c1" />
                                         </a>
                                     </th>
                                 @endif
@@ -809,8 +807,7 @@
             <div class="panel panel-warning">
                 <div class="panel-heading text-center">
                     <a data-bs-toggle="tooltip"
-                       title="قسمت بایگانی در محاسبات حساب قرض الحسنه هیچ گونه تاثیری ندارد"><span
-                                class="glyphicon glyphicon-question-sign"></span></a>
+                       title="قسمت بایگانی در محاسبات حساب قرض الحسنه هیچ گونه تاثیری ندارد"><x-icon name="question-circle-fill" /></a>
                     بایگانی قرض الحسنه ها
                 </div>
                 <div class="panel-body">
@@ -875,8 +872,7 @@
                                 @endif
                                 <th class="text-center">توضیحات مدیر</th>
                                 <th class="text-center">متن درخواست - توضیحات</th>
-                                <th class="text-center"><a data-bs-toggle="tooltip" title="در صورت درخواست برداشت از حساب"><span
-                                                class="glyphicon glyphicon-question-sign"></span></a>مبلغ درخواست
+                                <th class="text-center"><a data-bs-toggle="tooltip" title="در صورت درخواست برداشت از حساب"><x-icon name="question-circle-fill" /></a>مبلغ درخواست
                                 </th>
                                 <th class="text-center">نوع درخواست</th>
                                 <th class="text-center">ثبت کننده</th>
@@ -905,7 +901,7 @@
                                         </th>
                                         <th class="text-center small">
                                             <a href="{{ route('request_edit',['id'=>$request->id]) }}">
-                                                <span class="glyphicon glyphicon-pencil" style="color:#6f42c1"></span>
+                                                <x-icon name="pencil-fill" style="color:#6f42c1" />
                                             </a>
                                         </th>
                                     @endif

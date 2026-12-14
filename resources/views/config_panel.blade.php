@@ -83,7 +83,7 @@
                                         <input type="hidden" form="config_form{{$loop->iteration}}" name="_token" value="{{ csrf_token() }}">
                                         <input form="config_form{{$loop->iteration}}" type="hidden" class="form-control" name="id" id="id" value="{{$config->id}}">
                                         <button form="config_form{{$loop->iteration}}" type="submit" class="btn btn-default">
-                                            <span class="glyphicon glyphicon-check" style="color:#0056b3"></span>
+                                            <x-icon name="check2-square" style="color:#0056b3" />
                                         </button>
                                     </form>
                                 </td>
@@ -94,7 +94,7 @@
                                         <input type="hidden" class="form-control" name="id" id="id" value="{{$config->id}}">
                                         @if($config->type=='law' || $config->type=='hour')
                                             <button class="btn btn-default" type="submit">
-                                                <span class="glyphicon glyphicon-trash" style="color:red"></span>
+                                                <x-icon name="trash-fill" style="color:red" />
                                             </button>
                                         @endif
                                     </form>

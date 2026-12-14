@@ -38,7 +38,7 @@
                                 </th>
                                 <th class="text-center">
                                     <a href="{{ route('edit_loan_form',['id'=>$loan->id]) }}">
-                                        <span class="glyphicon glyphicon-pencil" style="color:#6f42c1"></span>
+                                        <x-icon name="pencil-fill" style="color:#6f42c1" />
                                     </a>
                                 </th>
                                 <th class="text-center">{{$loan->note}}</th>
@@ -90,7 +90,7 @@
                                     </th>
                                     <th class="text-center">
                                         <a href="{{ route('edit_loan_form',['id'=>$loan->id]) }}">
-                                            <span class="glyphicon glyphicon-pencil" style="color:#6f42c1"></span>
+                                            <x-icon name="pencil-fill" style="color:#6f42c1" />
                                         </a>
                                     </th>
                                     <th class="text-center">{{$loan->note}}</th>

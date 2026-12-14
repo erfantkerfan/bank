@@ -39,7 +39,7 @@
                                 </th>
                                 <th class="text-center">
                                     <a href="{{ route('edit_payment_form',['id'=>$payment->id]) }}">
-                                        <span class="glyphicon glyphicon-pencil" style="color:#6f42c1"></span>
+                                        <x-icon name="pencil-fill" style="color:#6f42c1" />
                                     </a>
                                 </th>
                                 <th class="text-center">{{$payment->note}}</th>

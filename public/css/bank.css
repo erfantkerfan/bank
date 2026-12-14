@@ -25,41 +25,6 @@ body, html {
     font-family: 'Vazir FD', sans-serif !important;
 }
 
-/* Glyphicons Halflings mappings from Bootstrap 3.4.1, copyright 2011–2019 Twitter, Inc. (MIT). */
-@font-face {
-    font-family: 'Glyphicons Halflings';
-    src: url('../fonts/glyphicons-halflings-regular.woff2') format('woff2'),
-         url('../fonts/glyphicons-halflings-regular.woff') format('woff');
-}
-.glyphicon {
-    position: relative;
-    top: 1px;
-    display: inline-block;
-    font: normal 1em/1 'Glyphicons Halflings';
-    -webkit-font-smoothing: antialiased;
-}
-.glyphicon-minus::before { content:"\2212"; }
-.glyphicon-pencil::before { content:"\270f"; }
-.glyphicon-ok::before { content:"\e013"; }
-.glyphicon-remove::before { content:"\e014"; }
-.glyphicon-cog::before { content:"\e019"; }
-.glyphicon-trash::before { content:"\e020"; }
-.glyphicon-file::before { content:"\e022"; }
-.glyphicon-time::before { content:"\e023"; }
-.glyphicon-download-alt::before { content:"\e025"; }
-.glyphicon-map-marker::before { content:"\e062"; }
-.glyphicon-check::before { content:"\e067"; }
-.glyphicon-chevron-left::before { content:"\e079"; }
-.glyphicon-chevron-right::before { content:"\e080"; }
-.glyphicon-remove-sign::before { content:"\e083"; }
-.glyphicon-question-sign::before { content:"\e085"; }
-.glyphicon-remove-circle::before { content:"\e088"; }
-.glyphicon-shopping-cart::before { content:"\e116"; }
-.glyphicon-sort-by-attributes::before { content:"\e155"; }
-.glyphicon-sort-by-attributes-alt::before { content:"\e156"; }
-.glyphicon-log-out::before { content:"\e163"; }
-.glyphicon-copyright-mark::before { content:"\e194"; }
-
 /* Keep the bank's typography, panel colors and form dimensions on Bootstrap 5. */
 :root {
     --bs-body-font-size: 14px;

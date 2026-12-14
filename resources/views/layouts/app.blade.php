@@ -56,7 +56,7 @@
                                             <a class="dropdown-item" href="{{ route('register') }}">ثبت اطلاعات عضو</a>
 
                                             <a class="dropdown-item" href="{{ route('database') }}" onclick="return confirm('آیا از دانلود دیتابیس اطمینان دارید؟')" >
-                                                <span class="glyphicon glyphicon-download-alt"></span>
+                                                <x-icon name="download" />
                                                 دانلود دیتابیس
                                             </a>
                                         </li>
@@ -184,9 +184,9 @@
                             <ul class="dropdown-menu">
                                 <li class="text-center">
 
-                                    <a class="dropdown-item" href="#">{{Str::before(Verta::now(),' ')}}:امروز<span class="glyphicon glyphicon-time"></span></a>
+                                    <a class="dropdown-item" href="#">{{Str::before(Verta::now(),' ')}}:امروز<x-icon name="clock" /></a>
 
-                                    <a class="dropdown-item" href="#">{{Request::getClientIp()}}:IP<span class="glyphicon glyphicon-map-marker"></span></a>
+                                    <a class="dropdown-item" href="#">{{Request::getClientIp()}}:IP<x-icon name="geo-alt-fill" /></a>
 
                                     <a class="dropdown-item" href="{{route('setpassword_form')}}" style="color: green">تغییر رمز عبور</a>
 
@@ -194,7 +194,7 @@
                                         onclick="event.preventDefault();
                                         document.getElementById('logout-form').submit();">
                                         خروج
-                                        <span class="glyphicon glyphicon-log-out"></span>
+                                        <x-icon name="box-arrow-right" />
                                     </a>
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                                     {{ csrf_field() }}

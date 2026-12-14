@@ -7,8 +7,7 @@
                 <div class="text-center col-md-6 col-md-offset-3">
                     <div class="alert alert-success alert-dismissible show" role="alert">
                         <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
-                        <span class="glyphicon glyphicon-remove-circle float-end red">
-                        </span>
+                        <x-icon name="x-circle" class="float-end red" />
                         </a>
                         <h4 class="alert-heading">پیام سیستم:</h4>
                         <p>{{Session::get('alert')}}</p>
@@ -77,7 +76,7 @@
                         ( لیست اعضا
                         ( تعداد اعضا
                         {{ $users->count() }}
-                        <span class="glyphicon glyphicon glyphicon-minus"></span>
+                        <x-icon name="dash-lg" />
                         تعداد اعضای فعال
                         {{ $users->where('active','==','1')->count() }}
                     </div>
@@ -93,7 +92,7 @@
                                     آخرین فعالیت
                                     <a href="{{ route('admin',array('sort'=>'new_login','sort_order'=>'desc')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes"></span>
+                                            <x-icon name="sort-up" />
                                         </button>
                                     </a>
                                 </th>
@@ -102,7 +101,7 @@
                                     شماره حساب
                                     <a href="{{ route('admin',array('sort'=>'acc_id')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <span class="glyphicon glyphicon-sort-by-attributes"></span>
+                                            <x-icon name="sort-up" />
                                         </button>
                                     </a>
                                 </th>
@@ -118,29 +117,29 @@
                                     <th class="text-center">
                                         <a href="{{route('user_edit',['id' => $user->id])}}">
                                             <button type="button" class="btn btn-default">
-                                                <span class="glyphicon glyphicon-cog" style="color:darkblue"></span>
+                                                <x-icon name="gear-fill" style="color:darkblue" />
                                             </button>
                                         </a>
                                     </th>
                                     <th class="text-center">
                                         @if ($user->is_super_admin==0)
-                                            <span class="glyphicon glyphicon-remove" style="color:red"></span>
+                                            <x-icon name="x-lg" style="color:red" />
                                         @elseif ($user->is_super_admin==1)
-                                            <span class="glyphicon glyphicon-ok" style="color:green"></span>
+                                            <x-icon name="check-lg" style="color:green" />
                                         @endif
                                     </th>
                                     <th class="text-center">
                                         @if ($user->is_admin==0)
-                                            <span class="glyphicon glyphicon-remove" style="color:red"></span>
+                                            <x-icon name="x-lg" style="color:red" />
                                         @elseif ($user->is_admin==1)
-                                            <span class="glyphicon glyphicon-ok" style="color:green"></span>
+                                            <x-icon name="check-lg" style="color:green" />
                                         @endif
                                     </th>
                                     <th class="text-center">
                                         @if ($user->active==0)
-                                            <span class="glyphicon glyphicon-remove" style="color:red"></span>
+                                            <x-icon name="x-lg" style="color:red" />
                                         @elseif ($user->active==1)
-                                            <span class="glyphicon glyphicon-ok" style="color:green"></span>
+                                            <x-icon name="check-lg" style="color:green" />
                                         @endif
                                     </th>
 {{--                                    <th class="text-center">{{Str::replaceArray(' ',['   '],str_replace('-','/',$user->new_login))}}</th>--}}

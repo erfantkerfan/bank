@@ -7,6 +7,7 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Hekmatinasser\Verta\Verta;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\RegistersUsers;
 
@@ -33,10 +34,10 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $validator = $this->validator($request->all());
-        $validator->validate();
+        $data = $validator->validate();
 
         try {
-            $user = $this->create($request->all());
+            $user = $this->create($data);
         } catch (UniqueConstraintViolationException $exception) {
             $validator->validate();
             throw $exception;
@@ -98,7 +99,8 @@ class RegisterController extends Controller
             'home_number' => 'nullable|integer',
             'email' => 'nullable|string|email|max:255',
             'relation' => 'nullable|string',
-            'note' => 'Nullable|string',
+            'note' => 'nullable|string',
+            'user_note' => 'nullable|string',
             'instalment' => 'nullable|integer',
             'instalment_force' => 'nullable|integer',
             'period' => 'nullable|string',
@@ -121,45 +123,36 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        $end_date = null;
-        $end_date_force = null;
-        if($data['start_date']!=null && $data['period']!=null){
-            $end_date = str_replace('-','/',Verta::parse($data['start_date'])->addMonths($data['period']-1)->format('Y-m-d'));
-        }
-        if($data['start_date_force']!=null && $data['period_force']!=null){
-            $end_date_force = str_replace('-','/',Verta::parse($data['start_date_force'])->addMonths($data['period_force']-1)->format('Y-m-d'));
-        }
-        $user = User::create([
-            'username' => $data['username'],
-            'acc_id' => $data['acc_id'],
+        [$start, $end] = $this->instalmentDates($data['start_date'] ?? null, $data['period'] ?? null);
+        [$startForce, $endForce] = $this->instalmentDates($data['start_date_force'] ?? null, $data['period_force'] ?? null);
+        $now = Verta::now();
+
+        return User::create([
+            ...Arr::except($data, ['Cheque', 'Cheque_force']),
             'password' => bcrypt($data['password']),
-            'is_admin' => $data['is_admin'],
-            'is_super_admin' => $data['is_super_admin'],
-            'f_name' => $data['f_name'],
-            'l_name' => $data['l_name'],
-            'email' => $data['email'],
-            'phone_number' => $data['phone_number'],
-            'faculty_number' => $data['faculty_number'],
-            'home_number' => $data['home_number'],
-            'relation' => $data['relation'],
-            'note' => $data['note'],
-            'instalment' => $data['instalment'],
-            'instalment_force' => $data['instalment_force'],
-            'period' => $data['period'],
-            'period_force' => $data['period_force'],
-            'loan_row' => $data['loan_row'],
-            'loan_row_force' => $data['loan_row_force'],
-            'Cheque' => $data['Cheque'],
-            'Cheque_force' => $data['Cheque_force'],
-            'start_date' => $data['start_date']!=null ? Verta::parse($data['start_date'])->format('Y/m/d') : '',
-            'end_date' => $end_date,
-            'start_date_force' => $data['start_date']!=null ? Verta::parse($data['start_date_force'])->format('Y/m/d') : '',
-            'end_date_force' => $end_date_force,
-            'active' => $data['active'],
-            'note_date' => Verta::now(),
-            'old_login' => Verta::now(),
-            'new_login' => Verta::now(),
+            'cheque' => $data['Cheque'] ?? null,
+            'cheque_force' => $data['Cheque_force'] ?? null,
+            'start_date' => $start,
+            'end_date' => $end,
+            'start_date_force' => $startForce,
+            'end_date_force' => $endForce,
+            'note_date' => $now,
+            'user_note_date' => isset($data['user_note']) ? $now : null,
+            'old_login' => $now,
+            'new_login' => $now,
         ]);
-        return ($user);
+    }
+
+    private function instalmentDates(?string $startDate, ?string $period): array
+    {
+        if ($startDate === null) {
+            return ['', null];
+        }
+
+        $date = Verta::parse($startDate);
+        $start = $date->format('Y/m/d');
+        $end = $period === null ? null : $date->addMonths($period - 1)->format('Y/m/d');
+
+        return [$start, $end];
     }
 }

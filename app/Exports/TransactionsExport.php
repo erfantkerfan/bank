@@ -19,7 +19,6 @@ class TransactionsExport implements FromView, WithEvents, ShouldAutoSize, WithSt
         $users = User::orderBy('acc_id')->get();
         foreach ($users as $user){
             $user->summary = $user->summary();
-            $user->summary->delays = $user->delays();
             $user->summary->debt_all = $user->summary->debt + $user->summary->debt_force;
         }
         if (request()->has('sort')){

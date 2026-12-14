@@ -191,7 +191,7 @@
                                         {{$user->summary->loan}}
                                     @endif
                                 </td>
-                                <td class="text-center">{{$user->delays()}}</td>
+                                <td class="text-center">{{$user->summary->delays}}</td>
                                 <td class="text-center">{{number_format($user->summary->payments_cost)}}</td>
                                 <td class="text-center">{{number_format($user->summary->debt_all)}}
                                 <td class="text-center">{{number_format($user->summary->loans_all_all)}}</td>

@@ -37,11 +37,10 @@ class AdminController extends Controller
 
     public function transaction(Request $request)
     {
-        $users = User::with(['Payment', 'Loan'])->orderBy('acc_id')->get();
+        $users = User::orderBy('acc_id')->get();
         foreach ($users as $user) {
             /**@var User $user*/
             $user->summary = $user->summary();
-            $user->summary->delays = $user->delays();
             $user->summary->debt_all = $user->summary->debt + $user->summary->debt_force;
         }
         if ($request->has('sort')) {

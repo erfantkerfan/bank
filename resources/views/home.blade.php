@@ -585,12 +585,12 @@
                         <tbody>
                         <tr class="bg-warning">
                             <td class="text-center">
-                                {{number_format(str_replace(',', '', $summary->payments) / APP\Payment::PAYMENT_TO_SCORE_DIVISOR + str_replace(',', '', $user->delays()), 2)}}
+                                {{number_format(str_replace(',', '', $summary->payments) / APP\Payment::PAYMENT_TO_SCORE_DIVISOR + $summary->delays, 2)}}
                             </td>
                             <td class="text-center">
                                 {{number_format(str_replace(',', '', $summary->payments) / APP\Payment::PAYMENT_TO_SCORE_DIVISOR, 2)}}
                             </td>
-                            <td class="text-center">{{$user->delays()}}</td>
+                            <td class="text-center">{{$summary->delays}}</td>
                             <td class="text-center">{{number_format($summary->payments_cost)}}</td>
                             <td class="text-center">{{number_format($summary->debt_force+$summary->debt)}}
                             <td class="text-center">{{number_format($summary->loans_force_all)}}</td>

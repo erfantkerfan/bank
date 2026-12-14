@@ -35,11 +35,6 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
-    public function delays()
-    {
-        return $this->Payment->sum('delay');
-    }
-
     public function Loan()
     {
         return $this->hasMany(Loan::class)->orderBy('date_time','desc');
@@ -69,6 +64,7 @@ class User extends Authenticatable
         $summary['payments']= $provedPayments->sum('payment');
 
         $summary['payments_cost']=  $provedPayments->sum('payment_cost');
+        $summary['delays'] = $provedPayments->sum('delay');
 
         $summary['loans_all']= $notForceProvedLoans->sum('loan');
 
@@ -95,8 +91,4 @@ class User extends Authenticatable
         return (object)$summary;
     }
 
-    public function addTotalPayment():void
-    {
-        $this->payments_cost = array_sum($this->payment->pluck('payment_cost')->toArray());
-    }
 }

@@ -48,6 +48,9 @@ class MemberExportTest extends TestCase
             'date_time' => '1405-01-02', 'is_proved' => 1, 'payment' => 12_500_000,
             'delay' => 3, 'payment_cost' => 67, 'loan_payment' => 100, 'loan_payment_force' => 25,
         ]);
+        $this->member->Payment()->create([
+            'date_time' => '1405-01-03', 'is_proved' => 0, 'payment' => 500, 'delay' => -2,
+        ]);
         $this->member->Loan()->createMany([
             ['date_time' => '1405-01-01', 'is_proved' => 1, 'loan' => 450, 'force' => 0],
             ['date_time' => '1405-01-01', 'is_proved' => 1, 'loan' => 300, 'force' => 1],

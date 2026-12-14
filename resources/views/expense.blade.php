@@ -136,7 +136,7 @@
                         <tbody>
                         @foreach($users as $user)
                             <tr>
-                                <th class="text-center">{{$user->payments_cost}}</th>
+                                <th class="text-center">{{$user->payments_cost ?? 0}}</th>
                                 <th class="text-center">{{Str::replaceArray(' ',['   '],str_replace('-','/',$user->new_login))}}</th>
                                 <th class="text-center">{{$user->relation}}</th>
                                 <th class="text-center">{{$user->acc_id}}</th>

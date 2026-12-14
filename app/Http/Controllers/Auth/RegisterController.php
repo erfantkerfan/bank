@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Hekmatinasser\Verta\Verta;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -31,9 +32,15 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-        $this->validator($request->all())->validate();
+        $validator = $this->validator($request->all());
+        $validator->validate();
 
-        $user = $this->create($request->all());
+        try {
+            $user = $this->create($request->all());
+        } catch (UniqueConstraintViolationException $exception) {
+            $validator->validate();
+            throw $exception;
+        }
 
         return $this->registered($request, $user)
             ?: redirect($this->redirectPath($user));

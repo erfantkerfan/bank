@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\User;
 use Hekmatinasser\Verta\Verta;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -74,7 +75,7 @@ class UserController extends Controller
 
     public function user_edit($id, Request $request)
     {
-        $this->Validate($request, [
+        $validator = Validator::make($request->all(), [
             'username' => ['required', 'string', 'max:255', Rule::unique('users')->ignore($id)],
             'password' => 'nullable|string|min:6|confirmed',
             'acc_id' => ['required', 'integer', Rule::unique('users')->ignore($id)],
@@ -101,6 +102,7 @@ class UserController extends Controller
             'start_date_force' => 'nullable|string',
             'active' => 'nullable|boolean',
         ]);
+        $validator->validate();
 
         $data = User::query()->findOrFail($id);
 
@@ -145,7 +147,12 @@ class UserController extends Controller
         $data->end_date_force = $end_date_force;
         $data->active = $request['active'];
 
-        $data->save();
+        try {
+            $data->save();
+        } catch (UniqueConstraintViolationException $exception) {
+            $validator->validate();
+            throw $exception;
+        }
 
         if ($request['url2'] == 'admin') {
             return redirect(route('admin'));

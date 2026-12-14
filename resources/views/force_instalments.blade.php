@@ -21,7 +21,7 @@
                         <th class="text-center">
                             <a href="{{ route('force_instalments',array('sort'=>'loan_row_force')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <x-icon name="sort-up" />
+                                    <x-icon name="sort-down-alt" />
                                 </button>
                             </a>
                             شماره ردیف
@@ -29,7 +29,7 @@
                         <th class="text-center">
                             <a href="{{ route('force_instalments',array('sort'=>'end_date_force')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <x-icon name="sort-up" />
+                                    <x-icon name="sort-down-alt" />
                                 </button>
                             </a>
                             تاریخ پایان اقساط
@@ -37,7 +37,7 @@
                         <th class="text-center">
                             <a href="{{ route('force_instalments',array('sort'=>'start_date_force')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <x-icon name="sort-up" />
+                                    <x-icon name="sort-down-alt" />
                                 </button>
                             </a>
                             تاریخ شروع اقساط
@@ -47,7 +47,7 @@
                         <th class="text-center">
                             <a href="{{ route('force_instalments',array('sort'=>'acc_id')) }}">
                                 <button type="button" class="btn btn-default btn-sm">
-                                    <x-icon name="sort-up" />
+                                    <x-icon name="sort-down-alt" />
                                 </button>
                             </a>
                             #
@@ -70,9 +70,9 @@
                             </th>
                             <th class="text-center">
                                 @if (count($user_force->recentPayments))
-                                    <x-icon name="check-lg" style="color:green" />
+                                    <x-icon name="check-circle-fill" style="color:green" />
                                 @else
-                                    <x-icon name="x-lg" style="color:red" />
+                                    <x-icon name="x-circle" style="color:red" />
                                 @endif
                             </th>
                             <th class="text-center">{{$user_force->cheque_force}}</th>

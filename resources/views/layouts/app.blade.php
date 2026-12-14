@@ -59,17 +59,15 @@
                                                 <x-icon name="download" />
                                                 دانلود دیتابیس
                                             </a>
+                                            @endif
+                                            @if (Auth::user()->is_super_admin == 1)
+                                                <form method="POST" action="{{ route('unverified') }}"
+                                                        onsubmit="return confirm('فرآیند به طور اتوماتیک هر ساعت انجام می‌شود. دستی انجام شود؟')">
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-link">تایید تراکنش های زرین پال</button>
+                                                </form>
+                                            @endif
                                         </li>
-                                    @endif
-                                    @if (Auth::user()->is_super_admin == 1)
-                                        <li class="text-center">
-                                            <form method="POST" action="{{ route('unverified') }}"
-                                                  onsubmit="return confirm('فرآیند به طور اتوماتیک هر ساعت انجام می‌شود. دستی انجام شود؟')">
-                                                @csrf
-                                                <button type="submit" class="btn btn-link">تایید تراکنش های زرین پال</button>
-                                            </form>
-                                        </li>
-                                    @endif
                                 </ul>
                             </li>
                         @endif
@@ -184,11 +182,11 @@
                             <ul class="dropdown-menu">
                                 <li class="text-center">
 
-                                    <a class="dropdown-item" href="#">{{Str::before(Verta::now(),' ')}}:امروز<x-icon name="clock" /></a>
+                                    <a class="dropdown-item" href="#">{{Str::before(Verta::now(),' ')}}:امروز <x-icon name="calendar3" /></a>
 
                                     <a class="dropdown-item" href="#">{{Request::getClientIp()}}:IP<x-icon name="geo-alt-fill" /></a>
 
-                                    <a class="dropdown-item" href="{{route('setpassword_form')}}" style="color: green">تغییر رمز عبور</a>
+                                    <a class="dropdown-item" href="{{route('setpassword_form')}}" style="color: green">تغییر رمز عبور<x-icon name="key-fill" /></a>
 
                                     <a class="dropdown-item" style="color: red" href="{{ route('logout') }}"
                                         onclick="event.preventDefault();

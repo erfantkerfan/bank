@@ -21,7 +21,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'debt_force')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -34,7 +34,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loan_force')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -47,7 +47,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'debt')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -60,7 +60,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loan')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -73,7 +73,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'delays')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -86,7 +86,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'payments_cost')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -99,7 +99,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'debt_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -112,7 +112,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loans_all_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -125,7 +125,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loans_force_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -138,7 +138,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'loans_all')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -151,7 +151,7 @@
                                     </a>
                                     <a href="{{ route('admin_transaction_export',array('sort'=>'payments')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>
@@ -159,12 +159,12 @@
                                     شماره حساب
                                     <a href="{{ route('admin_transaction') }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="sort-down" />
+                                            <x-icon name="sort-down-alt" />
                                         </button>
                                     </a>
                                     <a href="{{ route('admin_transaction_export') }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="file-earmark-fill" />
+                                            <x-icon name="file-earmark-excel-fill" />
                                         </button>
                                     </a>
                                 </th>

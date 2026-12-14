@@ -92,7 +92,7 @@
                                     آخرین فعالیت
                                     <a href="{{ route('admin',array('sort'=>'new_login','sort_order'=>'desc')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="sort-up" />
+                                            <x-icon name="sort-up-alt" />
                                         </button>
                                     </a>
                                 </th>
@@ -101,7 +101,7 @@
                                     شماره حساب
                                     <a href="{{ route('admin',array('sort'=>'acc_id')) }}">
                                         <button type="button" class="btn btn-default btn-sm">
-                                            <x-icon name="sort-up" />
+                                            <x-icon name="sort-up-alt" />
                                         </button>
                                     </a>
                                 </th>
@@ -123,23 +123,23 @@
                                     </th>
                                     <th class="text-center">
                                         @if ($user->is_super_admin==0)
-                                            <x-icon name="x-lg" style="color:red" />
+                                            <x-icon name="x-circle" style="color:red" />
                                         @elseif ($user->is_super_admin==1)
-                                            <x-icon name="check-lg" style="color:green" />
+                                            <x-icon name="check-circle-fill" style="color:green" />
                                         @endif
                                     </th>
                                     <th class="text-center">
                                         @if ($user->is_admin==0)
-                                            <x-icon name="x-lg" style="color:red" />
+                                            <x-icon name="x-circle" style="color:red" />
                                         @elseif ($user->is_admin==1)
-                                            <x-icon name="check-lg" style="color:green" />
+                                            <x-icon name="check-circle-fill" style="color:green" />
                                         @endif
                                     </th>
                                     <th class="text-center">
                                         @if ($user->active==0)
-                                            <x-icon name="x-lg" style="color:red" />
+                                            <x-icon name="x-circle" style="color:red" />
                                         @elseif ($user->active==1)
-                                            <x-icon name="check-lg" style="color:green" />
+                                            <x-icon name="check-circle-fill" style="color:green" />
                                         @endif
                                     </th>
 {{--                                    <th class="text-center">{{Str::replaceArray(' ',['   '],str_replace('-','/',$user->new_login))}}</th>--}}

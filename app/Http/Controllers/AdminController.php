@@ -37,10 +37,22 @@ class AdminController extends Controller
 
     public function transaction(Request $request)
     {
-        $users = User::orderBy('acc_id')->get();
+        $paymentColumns = ['payment', 'payment_cost', 'delay', 'loan_payment', 'loan_payment_force'];
+        $userQuery = User::orderBy('acc_id');
+        foreach ($paymentColumns as $column) {
+            $userQuery->withSum(['Payment as '.$column => fn ($query) => $query->proved()], $column);
+        }
+        $users = $userQuery->get();
+        $loansByUser = Loan::proved()->whereIn('user_id', User::select('id'))
+            ->orderByDesc('date_time')->orderBy('id')->toBase()
+            ->get(['user_id', 'loan', 'force'])->groupBy('user_id');
+        $emptyRows = collect();
         foreach ($users as $user) {
             /**@var User $user*/
-            $user->summary = $user->summary();
+            $user->summary = $user->summary(
+                collect([$user->only($paymentColumns)]),
+                $loansByUser->get($user->id, $emptyRows)
+            );
             $user->summary->debt_all = $user->summary->debt + $user->summary->debt_force;
         }
         if ($request->has('sort')) {

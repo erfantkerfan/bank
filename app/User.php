@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Hekmatinasser\Verta\Verta;
@@ -60,11 +61,13 @@ class User extends Authenticatable
         return $this->hasMany(Payment::class)->Proved()->where('date_time', '>', new Verta('-30 day'))->orderBy('date_time','desc');
     }
 
-    public function summary()
+    public function summary(?Collection $provedPayments = null, ?Collection $provedLoans = null)
     {
-        $provedPayments = $this->Payment()->proved()->get();
-        $notForceProvedLoans = $this->Loan()->proved()->notForce()->get();
-        $forceProvedLoans = $this->Loan()->proved()->force()->get();
+        $provedPayments ??= $this->Payment()->proved()->reorder()->toBase()
+            ->get(['payment', 'payment_cost', 'delay', 'loan_payment', 'loan_payment_force']);
+        $provedLoans ??= $this->Loan()->proved()->orderBy('id')->toBase()->get(['loan', 'force']);
+        $notForceProvedLoans = $provedLoans->where('force', 0);
+        $forceProvedLoans = $provedLoans->where('force', 1);
 
         $summary['payments']= $provedPayments->sum('payment');
 

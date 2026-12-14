@@ -84,6 +84,21 @@ class LoanApprovalTest extends TestCase
         $this->assertEquals(1000, $user->summary()->debt);
     }
 
+    public function test_loan_report_includes_the_whole_end_date_and_excludes_the_next_day(): void
+    {
+        $admin = $this->createUser(1, true);
+        $admin->Loan()->createMany([
+            ['loan' => 100, 'date_time' => '1405-01-31 12:00:00', 'is_proved' => 1],
+            ['loan' => 200, 'date_time' => '1405-01-31 23:59:59', 'is_proved' => 1, 'force' => 1],
+            ['loan' => 300, 'date_time' => '1405-02-01 00:00:00', 'is_proved' => 1],
+        ]);
+
+        $this->actingAs($admin)->get(route('loan_report', ['start_date' => '1405-01-31', 'end_date' => '1405-01-31']))
+            ->assertOk()->assertViewHas('end_date', '1405-01-31')
+            ->assertViewHas('loans', fn ($loans) => $loans->pluck('loan')->all() === [100])
+            ->assertViewHas('loans_force', fn ($loans) => $loans->pluck('loan')->all() === [200]);
+    }
+
     private function createUser(int $account, bool $isAdmin = false, bool $isSuperAdmin = false): User
     {
         return User::create([

@@ -23,10 +23,15 @@ class AdminController extends Controller
 
     public function loan_report(Request $request)
     {
-        $start_date = $request->start_date ? Verta::parse($request->start_date)->startDay()->format('Y-m-d') : Verta::parse('1397-01-01')->startDay()->format('Y-m-d');
-        $end_date = $request->end_date ? Verta::parse($request->end_date)->endDay()->format('Y-m-d') : Verta::now()->endDay()->format('Y-m-d');
-        $loans = Loan::Proved()->NotForce()->whereBetween('date_time', [$start_date, $end_date]);
-        $loans_force = Loan::Proved()->Force()->whereBetween('date_time', [$start_date, $end_date]);
+        $start_date = Verta::parse($request->start_date ?: '1397-01-01')->format('Y-m-d');
+        $end = $request->end_date ? Verta::parse($request->end_date) : Verta::now();
+        $end_date = $end->format('Y-m-d');
+        $dateRange = [
+            ['date_time', '>=', $start_date],
+            ['date_time', '<', $end->addDay()->format('Y-m-d')],
+        ];
+        $loans = Loan::Proved()->NotForce()->where($dateRange);
+        $loans_force = Loan::Proved()->Force()->where($dateRange);
         return view('loan_report', compact('start_date','end_date','loans','loans_force'));
     }
 

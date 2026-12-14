@@ -6,7 +6,7 @@ use App\User;
 use Hekmatinasser\Verta\Verta;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -26,12 +26,13 @@ class UserController extends Controller
     public function setpassword(Request $request)
     {
         $this->Validate($request, [
-            'oldpassword' => 'required|current_password:',
-            'password' => 'nullable|string|min:6|confirmed'
+            'oldpassword' => 'required|current_password',
+            'password' => 'required|string|min:6|confirmed',
         ]);
-        $user = User::query()->findOrFail(auth()->id());
+        $user = $request->user();
         $user->password = bcrypt($request['password']);
         $user->save();
+        Auth::login($user);
         return redirect(route('home'));
     }
 
@@ -152,6 +153,10 @@ class UserController extends Controller
         } catch (UniqueConstraintViolationException $exception) {
             $validator->validate();
             throw $exception;
+        }
+
+        if ($data->wasChanged('password') && $data->is($request->user())) {
+            Auth::login($data);
         }
 
         if ($request['url2'] == 'admin') {

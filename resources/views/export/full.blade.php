@@ -20,7 +20,6 @@
     <tr>
         <th style="font-weight: bold">مجموع امتیاز ها</th>
         <th style="font-weight: bold">امتیاز واریز</th>
-        <th style="font-weight: bold">امتیاز واریز</th>
         <th style="font-weight: bold">امتیاز پرداخت به موقع</th>
         <th style="font-weight: bold">کل پرداخت بابت هزینه های صندوق</th>
         <th style="font-weight: bold">کل بدهی</th>
@@ -35,7 +34,7 @@
         <td style="background-color: #dddddd">{{number_format(str_replace(',', '', $summary->payments) / APP\Payment::PAYMENT_TO_SCORE_DIVISOR, 2)}}</td>
         <td style="background-color: #dddddd">{{$user->delays()}}</td>
         <td style="background-color: #dddddd">{{number_format($summary->payments_cost)}}</td>
-        <td style="background-color: #dddddd">{{number_format($summary->debt_force+$summary->debt)}}
+        <td style="background-color: #dddddd">{{number_format($summary->debt_force+$summary->debt)}}</td>
         <td style="background-color: #dddddd">{{number_format($summary->loans_force_all)}}</td>
         <td style="background-color: #dddddd">{{number_format($summary->loans_all)}}</td>
         <td style="background-color: #dddddd">{{number_format($summary->payments)}}</td>

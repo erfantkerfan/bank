@@ -20,7 +20,7 @@ class RequestController extends Controller
         DB::transaction(function () use ($id) {
             $request = \App\Request::query()->lockForUpdate()->findOrFail($id);
             $request->is_proved = 1;
-            $request->proved_by = auth()->user()->l_name;
+            $request->proved_by = auth()->user()->fullName();
             $request->save();
         });
 
@@ -35,7 +35,7 @@ class RequestController extends Controller
         }
         $request->replace((array)$input);
 
-        $creator = auth()->user()->f_name . ' ' . auth()->user()->l_name;
+        $creator = $request->user()->fullName();
 
         $this->Validate($request, [
             'type' => 'integer',

@@ -68,9 +68,25 @@ class ApprovalAndDeletionFormTest extends TestCase
         $document = HTMLDocument::createFromString($page->getContent(), LIBXML_NOERROR);
         $this->submitForm($document, $approval);
         $this->assertEquals(1, $payment->refresh()->is_proved);
-        $this->assertSame($admin->l_name, $payment->proved_by);
+        $this->assertSame('Test Admin', $payment->proved_by);
         $this->submitForm($document, $deletion);
         $this->assertSoftDeleted($payment);
+    }
+
+    public function test_payment_creation_records_the_full_name_only_when_approved(): void
+    {
+        $admin = auth()->user();
+        $admin->update(['f_name' => str_repeat('آ', 150), 'l_name' => str_repeat('ب', 150)]);
+        $form = [
+            '_token' => session()->token(), 'user_id' => $admin->id, 'online_payment' => '0', 'payment' => 100,
+            'loan_payment' => null, 'loan_payment_force' => null, 'payment_cost' => null,
+            'proved_by' => 'Submitted name',
+        ];
+        $this->post(route('payment_create'), $form)->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertNull($admin->Payment()->sole()->proved_by);
+
+        $this->post(route('payment_create'), $form + ['is_proved' => 1])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame($admin->f_name.' '.$admin->l_name, $admin->Payment()->proved()->sole()->proved_by);
     }
 
     private function submitForm(HTMLDocument $document, string $action): void

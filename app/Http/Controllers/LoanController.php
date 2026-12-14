@@ -19,7 +19,7 @@ class LoanController extends Controller
             }
 
             $loan->is_proved = 1;
-            $loan->proved_by = auth()->user()->l_name;
+            $loan->proved_by = auth()->user()->fullName();
             $loan->save();
 
             return redirect()->route('user_edit', ['id' => $loan->user_id]);
@@ -65,12 +65,12 @@ class LoanController extends Controller
             'user_id' => $request->attributes->get('financial_account_id'),
             'date_time' => verta(),
             'is_proved' => $approved,
-            'proved_by' => $approved ? $user->l_name : null,
+            'proved_by' => $approved ? $user->fullName() : null,
             'loan' => $data['loan'],
             'description' => $data['description'] ?? null,
             'force' => $data['force'] ?? false,
             'request_date' => $data['request_date'] ?? null,
-            'creator' => $user->f_name . ' ' . $user->l_name,
+            'creator' => $user->fullName(),
         ]);
 
         return back();
@@ -87,7 +87,7 @@ class LoanController extends Controller
         $loan = Loan::query()->findOrFail($id);
 
         if ($loan->is_proved == 1) {
-            $loan->proved_by = auth()->user()->f_name . ' ' . auth()->user()->l_name;
+            $loan->proved_by = $request->user()->fullName();
         }
 
         $data = $this->validateLoan($request, [

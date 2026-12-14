@@ -31,7 +31,7 @@ class LoanApprovalTest extends TestCase
 
         $superAdmin = $this->createUser(2, true, true);
         $this->actingAs($superAdmin)->post(route('loan_confirm', $loan))->assertRedirect();
-        $this->assertSame($superAdmin->l_name, $loan->refresh()->proved_by);
+        $this->assertSame('Test User2', $loan->refresh()->proved_by);
         $this->assertEquals(1250, $member->summary()->debt);
     }
 
@@ -48,7 +48,7 @@ class LoanApprovalTest extends TestCase
         ])->assertSessionHasNoErrors();
 
         $this->assertDatabaseHas('loans', [
-            'user_id' => $member->id, 'loan' => 500, 'is_proved' => 1, 'proved_by' => $superAdmin->l_name,
+            'user_id' => $member->id, 'loan' => 500, 'is_proved' => 1, 'proved_by' => 'Test User2',
         ]);
         $this->assertEquals(0, $member->summary()->debt);
         $this->assertEquals(500, $member->summary()->debt_force);

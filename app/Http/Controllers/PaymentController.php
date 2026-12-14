@@ -21,7 +21,7 @@ class PaymentController extends Controller
     {
         $payment = Payment::query()->findOrFail($id);
         $payment->is_proved = 1;
-        $payment->proved_by = auth()->user()->l_name;
+        $payment->proved_by = auth()->user()->fullName();
         $payment->save();
 
         return redirect()->back();
@@ -83,12 +83,7 @@ class PaymentController extends Controller
                     $is_proved = $request->is_proved;
                 }
 
-                $proved_by = null;
-                if ($is_proved == 1) {
-                    $proved_by = auth()->user()->l_name;
-                }
-
-                $creator = auth()->user()->f_name . ' ' . auth()->user()->l_name;
+                $creator = $request->user()->fullName();
 
                 $date_time = verta();
 
@@ -106,7 +101,7 @@ class PaymentController extends Controller
                     'user_id' => $request->attributes->get('financial_account_id'),
                     'date_time' => $date_time,
                     'is_proved' => $is_proved,
-                    'proved_by' => $proved_by,
+                    'proved_by' => $is_proved == 1 ? $creator : null,
                     'payment' => $request['payment'],
                     'payment_cost' => $request['payment_cost'],
                     'loan_payment' => $request['loan_payment'],
@@ -242,7 +237,7 @@ class PaymentController extends Controller
         ]);
 
         if ($payment->is_proved == 1 && !is_numeric($payment->proved_by)) {
-            $payment->proved_by = auth()->user()->f_name . ' ' . auth()->user()->l_name;
+            $payment->proved_by = $request->user()->fullName();
         }
         $payment->payment = $request->payment;
         $payment->payment_cost = $request->payment_cost;

@@ -35,6 +35,11 @@ class User extends Authenticatable
         'password', 'remember_token',
     ];
 
+    public function fullName(): string
+    {
+        return $this->f_name.' '.$this->l_name;
+    }
+
     public function Loan()
     {
         return $this->hasMany(Loan::class)->orderBy('date_time','desc');

@@ -91,6 +91,7 @@ class RecordDeletionTest extends TestCase
         $superAdmin = $this->createUser(2, true);
         $this->actingAs($superAdmin)->post(route('request_confirm', $request))->assertRedirect();
         $this->assertEquals(1, $request->refresh()->is_proved);
+        $this->assertSame('Test Member2', $request->proved_by);
 
         $url = route('request_delete', $request);
         $this->actingAs($owner)->delete($url)->assertForbidden();
@@ -128,7 +129,7 @@ class RecordDeletionTest extends TestCase
             'username' => "member{$accountNumber}",
             'acc_id' => $accountNumber,
             'f_name' => 'Test',
-            'l_name' => 'Member',
+            'l_name' => "Member{$accountNumber}",
             'phone_number' => '00000000000',
             'password' => bcrypt('test-only'),
             'is_super_admin' => $superAdmin,

@@ -13,7 +13,7 @@
                         <th class="text-center">حذف قسط</th>
                         <th class="text-center">
                             پرداخت اخیر
-                            <a data-toggle="tooltip" title="کاربر در ۳۰ روز اخیر پرداختی داشته است">
+                            <a data-bs-toggle="tooltip" title="کاربر در ۳۰ روز اخیر پرداختی داشته است">
                                 <span class="glyphicon glyphicon-question-sign"></span>
                             </a>
                         </th>

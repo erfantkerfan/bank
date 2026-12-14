@@ -14,7 +14,7 @@
                             <th class="text-center">ویرایش درخواست</th>
                             <th class="text-center">توضیحات مدیر</th>
                             <th class="text-center">توضیحات</th>
-                            <th class="text-center"><a data-toggle="tooltip" title="در صورت درخواست برداشت از حساب"><span class="glyphicon glyphicon-question-sign"></span></a>مبلغ درخواست</th>
+                            <th class="text-center"><a data-bs-toggle="tooltip" title="در صورت درخواست برداشت از حساب"><span class="glyphicon glyphicon-question-sign"></span></a>مبلغ درخواست</th>
                             <th class="text-center">نوع درخواست</th>
                             <th class="text-center">ثبت کننده</th>
                             <th class="text-center">تاریخ</th>

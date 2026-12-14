@@ -5,10 +5,10 @@
     <div class="container-fluid text-center">
         @if(Session::has('alert'))
             <div class="text-center col-md-12 align-items-center" dir="rtl">
-                <div class="text-center col-md-6 col-md-offset-3 mx-auto">
+                <div class="text-center col-md-6 col-md-offset-3">
                     <div class="alert alert-success alert-dismissible show" role="alert">
-                        <a href="#" class="close" data-dismiss="alert" aria-label="close">
-                        <span class="glyphicon glyphicon glyphicon glyphicon glyphicon-remove-circle float-right red">
+                        <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
+                        <span class="glyphicon glyphicon-remove-circle float-end red">
                         </span>
                         </a>
                         <h4 class="alert-heading">پیام سیستم:</h4>
@@ -50,7 +50,7 @@
             <div class="col-md-4">
                 @if (!is_null($user->instalment_force))
                     <div class="alert alert-warning alert-dismissible">
-                        <a href="#" class="close" data-dismiss="alert" aria-label="close">
+                        <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
                             <span class="glyphicon glyphicon-remove-sign"></span>
                         </a>
                         مبلغ اقساط قابل پرداخت (ضروری):
@@ -68,7 +68,7 @@
             <div class="col-md-4">
                 @if (!is_null($user->instalment))
                     <div class="alert alert-warning alert-dismissible">
-                        <a href="#" class="close" data-dismiss="alert" aria-label="close">
+                        <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
                             <span class="glyphicon glyphicon-remove-sign"></span>
                         </a>
                         مبلغ اقساط قابل پرداخت (عادی):
@@ -86,7 +86,7 @@
             <div class="col-md-4">
                 @if (!is_null($user->note))
                     <div dir="rtl" class="alert alert-info alert-dismissible text-center">
-                        <a href="#" class="close" data-dismiss="alert" aria-label="close">
+                        <a href="#" class="close" data-bs-dismiss="alert" aria-label="close">
                             <span class="glyphicon glyphicon-remove-sign"></span>
                         </a>
                         <span style="color:rgb(65, 150, 19)">
@@ -104,7 +104,7 @@
             <div class="col-md-5">
                 <div class="panel panel-primary">
 
-                    <a data-toggle="collapse" href="#collapse1">
+                    <a data-bs-toggle="collapse" href="#collapse1">
                         <div class="panel-heading">درج پرداخت</div>
                     </a>
 
@@ -243,7 +243,7 @@
 
             <div class="col-md-4">
                 <div class="panel panel-primary">
-                    <a data-toggle="collapse" href="#collapse2">
+                    <a data-bs-toggle="collapse" href="#collapse2">
                         <div class="panel-heading text-center">درج درخواست های رسمی</div>
                     </a>
 
@@ -356,25 +356,25 @@
                                 </div>
                                 <br>
 
-                                <button type="button" class="btn btn-sm btn-warning" data-toggle="modal"
-                                        data-target="#withdraw_panel">
+                                <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"
+                                        data-bs-target="#withdraw_panel">
                                     برداشت از سرمایه
                                 </button>
 
-                                <button type="button" class="btn btn-sm btn-outline-primary btn-danger"
-                                        data-toggle="modal" data-target="#close_panel">
+                                <button type="button" class="btn btn-sm btn-danger"
+                                        data-bs-toggle="modal" data-bs-target="#close_panel">
                                     بستن حساب و تسویه
                                 </button>
 
                             </form>
 
                             <!-- Modal -->
-                            <div class="modal fade" id="withdraw_panel" role="dialog">
+                            <div class="modal fade" id="withdraw_panel" tabindex="-1" aria-labelledby="withdraw_panel-title" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <!-- Modal content-->
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h4 class="modal-title">برداشت موجودی از حساب</h4>
+                                            <h4 class="modal-title" id="withdraw_panel-title">برداشت موجودی از حساب</h4>
                                         </div>
 
                                         <div style="font-family:'Font'" class="modal-body">
@@ -438,7 +438,7 @@
                                             </form>
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-default" data-dismiss="modal">بستن
+                                            <button type="button" class="btn btn-default" data-bs-dismiss="modal">بستن
                                             </button>
                                         </div>
                                     </div>
@@ -447,12 +447,12 @@
                             <!-- Modal -->
 
                             <!-- Modal -->
-                            <div class="modal fade" id="close_panel" role="dialog">
+                            <div class="modal fade" id="close_panel" tabindex="-1" aria-labelledby="close_panel-title" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <!-- Modal content-->
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h4 class="modal-title">بستن حساب و تسویه</h4>
+                                            <h4 class="modal-title" id="close_panel-title">بستن حساب و تسویه</h4>
                                         </div>
 
                                         <div style="font-family:'Font'" class="modal-body">
@@ -499,7 +499,7 @@
                                             </form>
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-default" data-dismiss="modal">بستن
+                                            <button type="button" class="btn btn-default" data-bs-dismiss="modal">بستن
                                             </button>
                                         </div>
                                     </div>
@@ -515,7 +515,7 @@
 
         <div class="col-md-3">
             <div class="panel panel-primary">
-                <a data-toggle="collapse" href="#collapse3">
+                <a data-bs-toggle="collapse" href="#collapse3">
                     <div class="panel-heading text-center">{{ $user->is(auth()->user()) ? 'درج پیام به مدیریت' : 'پیام عضو به مدیریت' }}</div>
                 </a>
 
@@ -639,7 +639,7 @@
                             @endif
                             <th class="text-center">حذف پرداخت</th>
                             <th class="text-center">تایید توسط</th>
-                            <th class="text-center"><a data-toggle="tooltip"
+                            <th class="text-center"><a data-bs-toggle="tooltip"
                                                        title="امتیاز  پرداخت به موقع - منفی به معنای تاخیر است"><span
                                             class="glyphicon glyphicon-question-sign"></span></a>امتیاز
                             </th>
@@ -699,7 +699,7 @@
                                 <th class="text-center">{{$payment->momentary}}</th>
                                 @if ($payment->payment_cost && $payment->payment_cost != 0)
                                 <th class="text-center">
-                                    <a data-toggle="tooltip" title="هزینه صندوق {{$payment->payment_cost}}">
+                                    <a data-bs-toggle="tooltip" title="هزینه صندوق {{$payment->payment_cost}}">
                                         <span class="glyphicon glyphicon-question-sign"></span>
                                     </a>{{$payment->sum}}
                                 </th>
@@ -808,7 +808,7 @@
 
             <div class="panel panel-warning">
                 <div class="panel-heading text-center">
-                    <a data-toggle="tooltip"
+                    <a data-bs-toggle="tooltip"
                        title="قسمت بایگانی در محاسبات حساب قرض الحسنه هیچ گونه تاثیری ندارد"><span
                                 class="glyphicon glyphicon-question-sign"></span></a>
                     بایگانی قرض الحسنه ها
@@ -875,7 +875,7 @@
                                 @endif
                                 <th class="text-center">توضیحات مدیر</th>
                                 <th class="text-center">متن درخواست - توضیحات</th>
-                                <th class="text-center"><a data-toggle="tooltip" title="در صورت درخواست برداشت از حساب"><span
+                                <th class="text-center"><a data-bs-toggle="tooltip" title="در صورت درخواست برداشت از حساب"><span
                                                 class="glyphicon glyphicon-question-sign"></span></a>مبلغ درخواست
                                 </th>
                                 <th class="text-center">نوع درخواست</th>

@@ -11,22 +11,18 @@
     <title dir="rtl">{{ config('app.name') }}</title>
 
     <!-- Styles -->
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet" rel="preload" as="style" onload="this.rel='stylesheet'">
-    <link href="{{ asset('fonts/vazir/font-face-FD.css') }}" rel="stylesheet" rel="preload" as="style" onload="this.rel='stylesheet'">
-    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet" rel="preload" as="style" onload="this.rel='stylesheet'">
+    @include('layouts.styles')
     @yield('head')
 </head>
 <body class="bg">
-    <nav class="navbar navbar-default navbar-inverse sticky-top">
+    <nav class="navbar navbar-expand-md navbar-dark bank-navbar">
         <div class="container-fluid">
             <div class="navbar-header">
 
                 <!-- Collapsed Hamburger -->
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#app-navbar-collapse" aria-expanded="false">
-                    <span class="sr-only">Toggle Navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
+                <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#app-navbar-collapse" aria-controls="app-navbar-collapse" aria-expanded="false">
+                    <span class="visually-hidden">Toggle Navigation</span>
+                    <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <!-- Branding Image -->
@@ -36,35 +32,30 @@
             </div>
 
             <div class="collapse navbar-collapse" id="app-navbar-collapse" style="direction: rtl; max-height: fit-content">
-                <!-- Left Side Of Navbar -->
-                <ul class="nav navbar-nav">
-
-                </ul>
-
                 <!-- Right Side Of Navbar -->
-                <ul class="nav navbar-nav navbar-right">
+                <ul class="navbar-nav ms-auto">
                     @guest
-                        <li><a href="{{ route('login') }}">ورود</a></li>
+                        <li><a class="nav-link" href="{{ route('login') }}">ورود</a></li>
                     @else
                         @if (Auth::user()->is_admin == 1 || Auth::user()->is_super_admin == 1)
                             <li class="dropdown">
-                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
-                                    ابزارها <span class="caret"></span>
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
+                                    ابزارها
                                 </a>
                                 <ul class="dropdown-menu">
                                     @if (Auth::user()->is_admin == 1)
                                         <li class="text-center">
-                                            <a href="{{ route('notification') }}">اعلان ها</a>
+                                            <a class="dropdown-item" href="{{ route('notification') }}">اعلان ها</a>
 
-                                            <a href="{{ route('config') }}">تماس با ما و قوانین</a>
+                                            <a class="dropdown-item" href="{{ route('config') }}">تماس با ما و قوانین</a>
 
-                                            <a href="{{ route('slider') }}">اسلایدر</a>
+                                            <a class="dropdown-item" href="{{ route('slider') }}">اسلایدر</a>
 
-                                            <a href="{{ route('expense') }}">هزینه های صندوق</a>
+                                            <a class="dropdown-item" href="{{ route('expense') }}">هزینه های صندوق</a>
 
-                                            <a href="{{ route('register') }}">ثبت اطلاعات عضو</a>
+                                            <a class="dropdown-item" href="{{ route('register') }}">ثبت اطلاعات عضو</a>
 
-                                            <a href="{{ route('database') }}" onclick="return confirm('آیا از دانلود دیتابیس اطمینان دارید؟')" >
+                                            <a class="dropdown-item" href="{{ route('database') }}" onclick="return confirm('آیا از دانلود دیتابیس اطمینان دارید؟')" >
                                                 <span class="glyphicon glyphicon-download-alt"></span>
                                                 دانلود دیتابیس
                                             </a>
@@ -84,7 +75,7 @@
                         @endif
                         @if (Auth::user()->is_admin==1)
                             <li>
-                                <a href="{{ route('request') }}">
+                                <a class="nav-link" href="{{ route('request') }}">
                                     <div class="badge">
                                         {{App\Request::where('is_proved','=','0')->count()}}
                                     </div>
@@ -93,7 +84,7 @@
                             </li>
 
                             <li>
-                                <a href="{{ route('notes') }}">
+                                <a class="nav-link" href="{{ route('notes') }}">
                                     <div class="badge">
                                         {{App\User::where('note','!=',null)->count()+App\User::where('user_note','!=',null)->count()}}
                                     </div>
@@ -102,21 +93,21 @@
                             </li>
 
                             <li class="dropdown">
-                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
-                                    اقساط فعال <span class="caret"></span>
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
+                                    اقساط فعال
                                 </a>
                                 <ul class="dropdown-menu">
 
                                     <li class="text-center">
 
-                                        <a href="{{ route('normal_instalments') }}">
+                                        <a class="dropdown-item" href="{{ route('normal_instalments') }}">
                                             <div class="badge">
                                                 {{App\User::where('instalment','!=',null)->count()}}
                                             </div>
                                             عادی
                                         </a>
 
-                                        <a href="{{ route('force_instalments') }}">
+                                        <a class="dropdown-item" href="{{ route('force_instalments') }}">
                                             <div class="badge">
                                                 {{App\User::where('instalment_force','!=',null)->count()}}
                                             </div>
@@ -128,28 +119,28 @@
                             </li>
 
                             <li class="dropdown">
-                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
-                                    تایید تراکنش ها <span class="caret"></span>
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
+                                    تایید تراکنش ها
                                 </a>
                                 <ul class="dropdown-menu">
 
                                     <li class="text-center">
 
-                                        <a href="{{ route('unproved1') }}">
+                                        <a class="dropdown-item" href="{{ route('unproved1') }}">
                                             <div class="badge">
                                                 {{App\Payment::where('is_proved','=','0')->count()}}
                                             </div>
                                             پرداخت ها
                                         </a>
 
-                                        <a href="{{ route('unproved2') }}">
+                                        <a class="dropdown-item" href="{{ route('unproved2') }}">
                                             <div class="badge">
                                                 {{App\Loan::where('is_proved','=','0')->count()}}
                                             </div>
                                             قرض الحسنه ها
                                         </a>
 
-                                        <a href="{{ route('unproved3') }}">
+                                        <a class="dropdown-item" href="{{ route('unproved3') }}">
                                             <div class="badge">
                                                 {{App\Onlinepayment::with('payment')
                                                 ->whereHas('payment', function($query)
@@ -164,17 +155,17 @@
                             </li>
 
                             <li class="dropdown">
-                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
-                                    صفحه مدیریت<span class="caret"></span>
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
+                                    صفحه مدیریت
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li class="text-center">
 
-                                        <a href="{{ route('admin') }}">مدیریت کاربران</a>
+                                        <a class="dropdown-item" href="{{ route('admin') }}">مدیریت کاربران</a>
 
-                                        <a href="{{ route('admin_transaction') }}">مدیریت خلاصه تراکنش ها</a>
+                                        <a class="dropdown-item" href="{{ route('admin_transaction') }}">مدیریت خلاصه تراکنش ها</a>
 
-                                        <a href="{{ route('loan_report') }}">گزارش وام های اعطایی</a>
+                                        <a class="dropdown-item" href="{{ route('loan_report') }}">گزارش وام های اعطایی</a>
 
                                     </li>
                                 </ul>
@@ -184,22 +175,22 @@
                         @endif
 
 
-                        <li> <a href="{{ route('home') }}">تراکنش ها</a></li>
+                        <li> <a class="nav-link" href="{{ route('home') }}">تراکنش ها</a></li>
 
                         <li class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
-                                {{ Auth::user()->username }} <span class="caret"></span>
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
+                                {{ Auth::user()->username }}
                             </a>
                             <ul class="dropdown-menu">
                                 <li class="text-center">
 
-                                    <a href="#">{{Str::before(Verta::now(),' ')}}:امروز<span class="glyphicon glyphicon-time"></span></a>
+                                    <a class="dropdown-item" href="#">{{Str::before(Verta::now(),' ')}}:امروز<span class="glyphicon glyphicon-time"></span></a>
 
-                                    <a href="#">{{Request::getClientIp()}}:IP<span class="glyphicon glyphicon-map-marker"></span></a>
+                                    <a class="dropdown-item" href="#">{{Request::getClientIp()}}:IP<span class="glyphicon glyphicon-map-marker"></span></a>
 
-                                    <a href="{{route('setpassword_form')}}" style="color: green">تغییر رمز عبور</a>
+                                    <a class="dropdown-item" href="{{route('setpassword_form')}}" style="color: green">تغییر رمز عبور</a>
 
-                                    <a style="color: red" href="{{ route('logout') }}"
+                                    <a class="dropdown-item" style="color: red" href="{{ route('logout') }}"
                                         onclick="event.preventDefault();
                                         document.getElementById('logout-form').submit();">
                                         خروج
@@ -222,36 +213,9 @@
             <div class="alert alert-info text-center" role="status" dir="rtl">{{ session('reconciliation_status') }}</div>
         @endif
         @yield('content')
-        <script src="{{ asset('js/jquery-1.11.0.min.js') }}"></script>
-        <script src="{{ asset('js/autoNumeric-1.9.18.js') }}"></script>
-        <script type='text/javascript'>
-            $(function($) {
-                $('#payment').autoNumeric('init', {  lZero: 'deny', aSep: ',', mDec: 0, vMax: 999999999999 });
-            });
-            $(function($) {
-                $('#loan_payment').autoNumeric('init', {  lZero: 'deny', aSep: ',', mDec: 0, vMax: 999999999999 });
-            });
-            $(function($) {
-                $('#loan_payment_force').autoNumeric('init', {  lZero: 'deny', aSep: ',', mDec: 0, vMax: 999999999999 });
-            });
-            $(function($) {
-                $('#payment_cost').autoNumeric('init', {  lZero: 'deny', aSep: ',', mDec: 0, vMax: 999999999999 });
-            });
-            $(function($) {
-                $('#loan').autoNumeric('init', {  lZero: 'deny', aSep: ',', mDec: 0, vMax: 999999999999 });
-            });
-            $(function($) {
-                $('#expense').autoNumeric('init', {  lZero: 'deny', aSep: ',', mDec: 0, vMax: 999999999999 });
-            });
-            $(function($) {
-                $('#fee').autoNumeric('init', {  lZero: 'deny', aSep: ',', mDec: 0, vMax: 999999999999 });
-            });
-
-            $(document).ready(function(){
-                $('[data-toggle="tooltip"]').tooltip();
-            });
-        </script>
-        <script src="{{ asset('js/app.js') }}"></script>
+        <script src="{{ asset('vendor/bootstrap-5.3.9/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('vendor/autonumeric-4.10.10/autoNumeric.min.js') }}"></script>
+        <script src="{{ asset('js/bank.js') }}"></script>
         @yield('js')
 
 </body>

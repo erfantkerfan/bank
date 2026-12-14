@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('head')
-    <link rel="stylesheet" href="/css/persian-datepicker.min.css"/>
+    <link rel="stylesheet" href="{{ asset('css/persian-datepicker.min.css') }}"/>
 @endsection
 
 @section('content')
@@ -449,26 +449,5 @@
 @endsection
 
 @section('js')
-    <script src="/js/persian-date.min.js"></script>
-    <script src="/js/persian-datepicker.min.js"></script>
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $(".datePicker").persianDatepicker(
-                {
-                    "inline": false,
-                    "format": "YYYY/MM/DD",
-                    "viewMode": "year",
-                    "initialValue": false,
-                    "autoClose": true,
-                    "position": "auto",
-                    "calendarType": "persian",
-                    calendar:{
-                        persian: {
-                            locale: 'en'
-                        }
-                    }
-                }
-            );
-        });
-    </script>
+    @include('layouts.datepicker', ['format' => 'YYYY/MM/DD'])
 @endsection

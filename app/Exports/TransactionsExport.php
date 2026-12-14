@@ -38,7 +38,7 @@ class TransactionsExport implements FromView, WithEvents, ShouldAutoSize, WithSt
         ];
     }
 
-    public function styles(Worksheet $sheet)
+    public function styles(Worksheet $sheet): array
     {
         return [
             'A1:Z900' => [

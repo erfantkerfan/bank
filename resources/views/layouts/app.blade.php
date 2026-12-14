@@ -181,6 +181,7 @@
                             </a>
                             <ul class="dropdown-menu">
                                 <li class="text-center">
+                                    <a class="dropdown-item" href="#">نسخه {{config('app.version')}}<x-icon name="git" /></a>
 
                                     <a class="dropdown-item" href="#">{{Str::before(Verta::now(),' ')}}:امروز <x-icon name="calendar3" /></a>
 

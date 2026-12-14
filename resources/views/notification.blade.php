@@ -45,8 +45,8 @@
                     <table class="table table-striped">
                         <thead>
                         <tr class="bg-info">
-                            <th class="col-md-2 text-center">حذف اعلان</th>
-                            <th class="col-md-5 text-center">متن اعلان</th>
+                            <th scope="col" class="text-center text-nowrap">حذف اعلان</th>
+                            <th scope="col" class="text-center">متن اعلان</th>
                         </tr>
                         </thead>
                         <tbody>

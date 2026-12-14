@@ -30,20 +30,20 @@
                                 </button>
                             </a>
                         </th>
-                        <th class="text-center col-md-1" style="border-right: 1px solid #337ab7;">
-                            {{Str::replaceArray(' ',['   '],Str::replaceArray('-',['/'],$user->new_login))}}
+                        <th class="text-center" dir="ltr" style="border-right: 1px solid #337ab7;">
+                            {{ str_replace('-', '/', $user->new_login ?? '') }}
                         </th>
                         <th class="text-center">
                             <x-delete-button :action="route('delete_user_note', $user->id)"
                                 confirm="از پاک کردن این پیام اطمینان دارید؟" />
                         </th>
-                        <th class="text-center col-md-1">{{Str::replaceArray('-',['/'],$user->user_note_date)}}</th>
+                        <th class="text-center" dir="ltr">{{ str_replace('-', '/', $user->user_note_date ?? '') }}</th>
                         <th class="text-center" style="border-right: 1px solid #337ab7;">{{$user->user_note}}</th>
                         <th class="text-center">
                             <x-delete-button :action="route('delete_note', $user->id)"
                                 confirm="از پاک کردن این پیام اطمینان دارید؟" />
                         </th>
-                        <th class="text-center col-md-1">{{Str::replaceArray('-',['/'],$user->note_date)}}</th>
+                        <th class="text-center" dir="ltr">{{ str_replace('-', '/', $user->note_date ?? '') }}</th>
                         <th class="text-center">{{$user->note}}</th>
                         <th class="text-center"><a href="{{ route('user',['id'=>$user->id]) }}">{{$user->f_name." ".$user->l_name}}</a></th>
                     </tr>

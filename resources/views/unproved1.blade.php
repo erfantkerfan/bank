@@ -30,18 +30,12 @@
                             @foreach($payments as $payment)
                             <tr class="bg-warning">
                                 <th class="text-center">
-                                    <a href="{{ route('payment_confirm',['id'=>$payment->id]) }}">
-                                        <button type="button" class="btn btn-success"
-                                                onclick="return confirm('از تایید کردن این پرداخت اطمینان دارید؟')"
-                                        >تایید
-                                        </button>
-                                    </a>
+                                    <x-approve-button :action="route('payment_confirm', $payment->id)"
+                                        confirm="از تایید کردن این پرداخت اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">
-                                    <a href="{{ route('payment_delete',['id'=>$payment->id]) }}"
-                                       onclick="return confirm('آیا از حذف پرداخت اطمینان دارید؟')" >
-                                        <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                    </a>
+                                    <x-delete-button :action="route('payment_delete', $payment->id)"
+                                        confirm="آیا از حذف پرداخت اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">
                                     <a href="{{ route('edit_payment_form',['id'=>$payment->id]) }}">

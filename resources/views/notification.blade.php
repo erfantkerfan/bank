@@ -53,10 +53,8 @@
                         @foreach($notifications as $notification)
                             <tr>
                                 <th class="text-center">
-                                    <a onclick="return confirm('از پاک کردن این اعلان اطمینان دارید؟')"
-                                       href="{{route('notification_delete',['id' => $notification->id])}}">
-                                        <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                    </a>
+                                    <x-delete-button :action="route('notification_delete', $notification->id)"
+                                        confirm="از پاک کردن این اعلان اطمینان دارید؟" />
                                 </th>
                                 <th dir="rtl" class="text-center">{!! nl2br(e($notification->text)) !!}</th>
                             </tr>

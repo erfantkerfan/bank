@@ -34,18 +34,14 @@
                             {{Str::replaceArray(' ',['   '],Str::replaceArray('-',['/'],$user->new_login))}}
                         </th>
                         <th class="text-center">
-                            <a onclick="return confirm('از پاک کردن این پیام اطمینان دارید؟')"
-                               href="{{route('delete_user_note',['id' => $user->id])}}">
-                                <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                            </a>
+                            <x-delete-button :action="route('delete_user_note', $user->id)"
+                                confirm="از پاک کردن این پیام اطمینان دارید؟" />
                         </th>
                         <th class="text-center col-md-1">{{Str::replaceArray('-',['/'],$user->user_note_date)}}</th>
                         <th class="text-center" style="border-right: 1px solid #337ab7;">{{$user->user_note}}</th>
                         <th class="text-center">
-                            <a onclick="return confirm('از پاک کردن این پیام اطمینان دارید؟')"
-                               href="{{route('delete_note',['id' => $user->id])}}">
-                                <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                            </a>
+                            <x-delete-button :action="route('delete_note', $user->id)"
+                                confirm="از پاک کردن این پیام اطمینان دارید؟" />
                         </th>
                         <th class="text-center col-md-1">{{Str::replaceArray('-',['/'],$user->note_date)}}</th>
                         <th class="text-center">{{$user->note}}</th>

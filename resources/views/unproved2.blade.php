@@ -29,18 +29,12 @@
                             @foreach($loans_force as $loan)
                             <tr class="bg-warning">
                                 <th class="text-center">
-                                    <a href="{{ route('loan_confirm',['id'=>$loan->id]) }}">
-                                        <button type="button" class="btn btn-success"
-                                            onclick="return confirm('از تایید کردن این قرض الحسنه اطمینان دارید؟')">
-                                            تایید
-                                        </button>
-                                    </a>
+                                    <x-approve-button :action="route('loan_confirm', $loan->id)"
+                                        confirm="از تایید کردن این قرض الحسنه اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">
-                                    <a href="{{ route('loan_delete',['id'=>$loan->id]) }}"
-                                       onclick="return confirm('آیا از حذف قرض الحسنه اطمینان دارید؟')" >
-                                        <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                    </a>
+                                    <x-delete-button :action="route('loan_delete', $loan->id)"
+                                        confirm="آیا از حذف قرض الحسنه اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">
                                     <a href="{{ route('edit_loan_form',['id'=>$loan->id]) }}">
@@ -87,18 +81,12 @@
                             @foreach($loans as $loan)
                                 <tr class="bg-warning">
                                     <th class="text-center">
-                                        <a href="{{ route('loan_confirm',['id'=>$loan->id]) }}">
-                                            <button type="button" class="btn btn-success"
-                                                    onclick="return confirm('از تایید کردن این قرض الحسنه اطمینان دارید؟')">
-                                                تایید
-                                            </button>
-                                        </a>
+                                        <x-approve-button :action="route('loan_confirm', $loan->id)"
+                                            confirm="از تایید کردن این قرض الحسنه اطمینان دارید؟" />
                                     </th>
                                     <th class="text-center">
-                                        <a href="{{ route('loan_delete',['id'=>$loan->id]) }}"
-                                           onclick="return confirm('آیا از حذف قرض الحسنه اطمینان دارید؟')" >
-                                            <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                        </a>
+                                        <x-delete-button :action="route('loan_delete', $loan->id)"
+                                            confirm="آیا از حذف قرض الحسنه اطمینان دارید؟" />
                                     </th>
                                     <th class="text-center">
                                         <a href="{{ route('edit_loan_form',['id'=>$loan->id]) }}">

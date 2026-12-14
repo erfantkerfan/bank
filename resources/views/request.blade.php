@@ -27,18 +27,12 @@
                         @foreach($requests as $request)
                             <tr>
                                 <th class="text-center">
-                                    <a href="{{ route('request_confirm',['id'=>$request->id]) }}">
-                                        <button type="button" class="btn btn-success"
-                                                onclick="return confirm('از تایید کردن این درخواست اطمینان دارید؟')"
-                                        >تایید
-                                        </button>
-                                    </a>
+                                    <x-approve-button :action="route('request_confirm', $request->id)"
+                                        confirm="از تایید کردن این درخواست اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">
-                                    <a href="{{ route('request_delete',['id'=>$request->id]) }}"
-                                       onclick="return confirm('آیا از حذف درخواست اطمینان دارید؟')" >
-                                        <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                    </a>
+                                    <x-delete-button :action="route('request_delete', $request->id)"
+                                        confirm="آیا از حذف درخواست اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">
                                     <a href="{{ route('request_edit',['id'=>$request->id]) }}">

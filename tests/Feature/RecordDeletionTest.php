@@ -34,8 +34,8 @@ class RecordDeletionTest extends TestCase
         $this->payment->update(['is_proved' => 1]);
         $this->travel(3)->hours();
 
-        $this->get(route('loan_delete', $this->loan))->assertForbidden();
-        $this->get(route('payment_delete', $this->payment))->assertForbidden();
+        $this->delete(route('loan_delete', $this->loan))->assertForbidden();
+        $this->delete(route('payment_delete', $this->payment))->assertForbidden();
         $this->assertNotSoftDeleted($this->loan);
         $this->assertNotSoftDeleted($this->payment);
         $this->assertNotSoftDeleted($this->receipt);
@@ -43,15 +43,15 @@ class RecordDeletionTest extends TestCase
 
     public function test_owner_can_delete_pending_records_once_eligible(): void
     {
-        $this->get(route('loan_delete', $this->loan))->assertRedirect();
+        $this->delete(route('loan_delete', $this->loan))->assertRedirect();
         $this->assertSoftDeleted($this->loan);
 
-        $this->get(route('payment_delete', $this->payment))->assertRedirect()->assertSessionHas('alert');
+        $this->delete(route('payment_delete', $this->payment))->assertRedirect()->assertSessionHas('alert');
         $this->assertNotSoftDeleted($this->payment);
         $this->assertNotSoftDeleted($this->receipt);
 
         $this->travel(3)->hours();
-        $this->get(route('payment_delete', $this->payment))->assertRedirect();
+        $this->delete(route('payment_delete', $this->payment))->assertRedirect();
         $this->assertSoftDeleted($this->payment);
         $this->assertSoftDeleted($this->receipt);
     }
@@ -61,8 +61,8 @@ class RecordDeletionTest extends TestCase
         $this->actingAs($this->createUser(2));
         $this->travel(3)->hours();
 
-        $this->get(route('loan_delete', $this->loan))->assertForbidden();
-        $this->get(route('payment_delete', $this->payment))->assertForbidden();
+        $this->delete(route('loan_delete', $this->loan))->assertForbidden();
+        $this->delete(route('payment_delete', $this->payment))->assertForbidden();
         $this->assertNotSoftDeleted($this->loan);
         $this->assertNotSoftDeleted($this->payment);
         $this->assertNotSoftDeleted($this->receipt);
@@ -74,8 +74,8 @@ class RecordDeletionTest extends TestCase
         $this->payment->update(['is_proved' => 1]);
         $this->actingAs($this->createUser(2, true));
 
-        $this->get(route('loan_delete', $this->loan))->assertRedirect();
-        $this->get(route('payment_delete', $this->payment))->assertRedirect();
+        $this->delete(route('loan_delete', $this->loan))->assertRedirect();
+        $this->delete(route('payment_delete', $this->payment))->assertRedirect();
         $this->assertSoftDeleted($this->loan);
         $this->assertSoftDeleted($this->payment);
         $this->assertSoftDeleted($this->receipt);

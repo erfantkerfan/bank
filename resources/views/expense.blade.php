@@ -96,10 +96,8 @@
                         @foreach($expenses as $expense)
                             <tr class="text-center">
                                 <th class="text-center">
-                                    <a href="{{ route('expense_delete',['id'=>$expense->id]) }}"
-                                       onclick="return confirm('آیا از حذف هزینه اطمینان دارید؟')" >
-                                        <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                    </a>
+                                    <x-delete-button :action="route('expense_delete', $expense->id)"
+                                        confirm="آیا از حذف هزینه اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">{{$expense->user->f_name.' '.$expense->user->l_name}}</th>
                                 <th class="text-center">{{$expense->description}}</th>

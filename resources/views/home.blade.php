@@ -657,12 +657,8 @@
                                 @if($permission==1)
                                     <th class="text-center small">
                                         @if($payment->is_proved==0)
-                                            <a href="{{ route('payment_confirm',['id'=>$payment->id]) }}">
-                                                <button type="button" class="btn btn-sm btn-success"
-                                                        onclick="return confirm('از تایید کردن این پرداخت اطمینان دارید؟')"
-                                                >تایید
-                                                </button>
-                                            </a>
+                                            <x-approve-button :action="route('payment_confirm', $payment->id)"
+                                                confirm="از تایید کردن این پرداخت اطمینان دارید؟" class="btn-sm" />
                                         @else
                                             تایید شده
                                         @endif
@@ -676,10 +672,8 @@
 
                                 <th class="text-center small">
                                     @if($permission==1 || $payment->is_proved==0)
-                                        <a href="{{ route('payment_delete',['id'=>$payment->id]) }}"
-                                           onclick="return confirm('آیا از حذف پرداخت اطمینان دارید؟')">
-                                            <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                        </a>
+                                        <x-delete-button :action="route('payment_delete', $payment->id)"
+                                            confirm="آیا از حذف پرداخت اطمینان دارید؟" />
                                     @else
                                         ممکن نیست
                                     @endif
@@ -753,12 +747,8 @@
                                 @if($permission==1)
                                     <th class="text-center small">
                                         @if($loan->is_proved==0)
-                                            <a href="{{ route('loan_confirm',['id'=>$loan->id]) }}">
-                                                <button type="button" class="btn btn-sm btn-success"
-                                                        onclick="return confirm('از تایید کردن این قرض الحسنه اطمینان دارید؟')">
-                                                    تایید
-                                                </button>
-                                            </a>
+                                            <x-approve-button :action="route('loan_confirm', $loan->id)"
+                                                confirm="از تایید کردن این قرض الحسنه اطمینان دارید؟" class="btn-sm" />
                                         @else
                                             تایید شده
                                         @endif
@@ -771,10 +761,8 @@
                                 @endif
                                 <th class="text-center small">
                                     @if($permission==1 || $loan->is_proved==0)
-                                        <a href="{{ route('loan_delete',['id'=>$loan->id]) }}"
-                                           onclick="return confirm('آیا از حذف قرض الحسنه اطمینان دارید؟')">
-                                            <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                        </a>
+                                        <x-delete-button :action="route('loan_delete', $loan->id)"
+                                            confirm="آیا از حذف قرض الحسنه اطمینان دارید؟" />
                                     @else
                                         ممکن نیست
                                     @endif
@@ -842,10 +830,8 @@
                             <tr class="text-center">
                                 @if($permission==1)
                                     <th class="text-center small">
-                                        <a href="{{ route('loan_forcedelete',['id'=>$loan_archive->id]) }}"
-                                           onclick="return confirm('آیا از حذف قرض الحسنه اطمینان دارید؟')">
-                                            <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                        </a>
+                                        <x-delete-button :action="route('loan_forcedelete', $loan_archive->id)"
+                                            confirm="آیا از حذف دائمی این قرض الحسنه اطمینان دارید؟" />
                                     </th>
                                 @endif
                                 <th class="text-center small">{{$loan_archive->note}}</th>
@@ -899,21 +885,15 @@
                                     @if($permission==1)
                                         <th class="text-center">
                                             @if($request->is_proved==0)
-                                                <a href="{{ route('request_confirm',['id'=>$request->id]) }}">
-                                                    <button type="button" class="btn btn-success"
-                                                            onclick="return confirm('از تایید کردن این درخواست اطمینان دارید؟')"
-                                                    >تایید
-                                                    </button>
-                                                </a>
+                                                <x-approve-button :action="route('request_confirm', $request->id)"
+                                                    confirm="از تایید کردن این درخواست اطمینان دارید؟" />
                                             @else
                                                 تایید شده
                                             @endif
                                         </th>
                                         <th class="text-center small">
-                                            <a href="{{ route('request_delete',['id'=>$request->id]) }}"
-                                               onclick="return confirm('آیا از حذف درخواست اطمینان دارید؟')">
-                                                <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                            </a>
+                                            <x-delete-button :action="route('request_delete', $request->id)"
+                                                confirm="آیا از حذف درخواست اطمینان دارید؟" />
                                         </th>
                                         <th class="text-center small">
                                             <a href="{{ route('request_edit',['id'=>$request->id]) }}">

@@ -65,10 +65,8 @@
                             </a>
                         </th>
                         <th class="text-center">
-                            <a onclick="return confirm('از پاک کردن اطلاعات این قسط اطمینان دارید؟')"
-                               href="{{route('delete_instalment',['id' => $user->id])}}">
-                                <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                            </a>
+                            <x-delete-button :action="route('delete_instalment', $user->id)"
+                                confirm="از پاک کردن اطلاعات این قسط اطمینان دارید؟" />
                         </th>
                         <th class="text-center">
                             @if (count($user->recentPayments))

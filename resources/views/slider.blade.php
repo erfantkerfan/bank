@@ -94,10 +94,8 @@
                         @foreach($sliders as $slider)
                             <tr class="text-center">
                                 <th class="text-center">
-                                    <a href="{{ route('delete_slider',['id'=>$slider->id]) }}"
-                                       onclick="return confirm('آیا از حذف هزینه اطمینان دارید؟')" >
-                                        <span class="glyphicon glyphicon-trash" style="color:red"></span>
-                                    </a>
+                                    <x-delete-button :action="route('delete_slider', $slider->id)"
+                                        confirm="آیا از حذف این اسلاید اطمینان دارید؟" />
                                 </th>
                                 <th class="text-center">{{$slider->body}}</th>
                                 <th class="text-center">{{$slider->head}}</th>

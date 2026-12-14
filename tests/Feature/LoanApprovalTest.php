@@ -25,11 +25,11 @@ class LoanApprovalTest extends TestCase
         $loan = $member->Loan()->sole();
         $this->assertEquals(0, $loan->is_proved);
         $this->assertNull($loan->proved_by);
-        $this->get(route('loan_confirm', $loan))->assertForbidden();
+        $this->post(route('loan_confirm', $loan))->assertForbidden();
         $this->assertEquals(0, $member->summary()->debt);
 
         $superAdmin = $this->createUser(2, true, true);
-        $this->actingAs($superAdmin)->get(route('loan_confirm', $loan))->assertRedirect();
+        $this->actingAs($superAdmin)->post(route('loan_confirm', $loan))->assertRedirect();
         $this->assertSame($superAdmin->l_name, $loan->refresh()->proved_by);
         $this->assertEquals(1250, $member->summary()->debt);
     }
@@ -74,12 +74,12 @@ class LoanApprovalTest extends TestCase
     {
         $user = $this->createUser(1, true, true);
         $loan = $user->Loan()->create(['loan' => -100, 'date_time' => '1405-01-01']);
-        $this->actingAs($user)->get(route('loan_confirm', $loan))
+        $this->actingAs($user)->post(route('loan_confirm', $loan))
             ->assertRedirect(route('edit_loan_form', $loan))->assertSessionHasErrors('loan');
         $this->assertEquals(0, $loan->refresh()->is_proved);
 
         $this->post(route('edit_loan', $loan), ['loan' => '1,000'])->assertSessionHasNoErrors();
-        $this->get(route('loan_confirm', $loan))->assertRedirect();
+        $this->post(route('loan_confirm', $loan))->assertRedirect();
         $this->assertEquals(1000, $user->summary()->debt);
     }
 

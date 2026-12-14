@@ -17,6 +17,7 @@ class LoanApprovalTest extends TestCase
     {
         $member = $this->createUser(1, $isAdmin);
         $this->actingAs($member)->from('/home')->post(route('loan_create'), [
+            'user_id' => $member->id,
             'loan' => '1,250',
             'is_proved' => '1',
             'proved_by' => 'Submitted name',
@@ -40,10 +41,10 @@ class LoanApprovalTest extends TestCase
         $superAdmin = $this->createUser(2, true, true);
         $this->actingAs($superAdmin)->from(route('user', $member));
 
-        $this->post(route('loan_create'), ['loan' => 200])->assertSessionHasNoErrors();
+        $this->post(route('loan_create'), ['user_id' => $member->id, 'loan' => 200])->assertSessionHasNoErrors();
         $this->assertNull($member->Loan()->sole()->proved_by);
         $this->post(route('loan_create'), [
-            'loan' => 500, 'force' => 1, 'is_proved' => 1,
+            'user_id' => $member->id, 'loan' => 500, 'force' => 1, 'is_proved' => 1,
         ])->assertSessionHasNoErrors();
 
         $this->assertDatabaseHas('loans', [
@@ -62,7 +63,7 @@ class LoanApprovalTest extends TestCase
         $user = $this->createUser(1, true, true);
         $this->actingAs($user)->from('/home');
         $input = $amount === null ? [] : ['loan' => $amount];
-        $this->post(route('loan_create'), $input)->assertSessionHasErrors('loan');
+        $this->post(route('loan_create'), $input + ['user_id' => $user->id])->assertSessionHasErrors('loan');
         $this->assertDatabaseCount('loans', 0);
 
         $loan = $user->Loan()->create(['loan' => 100, 'date_time' => '1405-01-01', 'is_proved' => 1]);

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\User;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -29,6 +30,7 @@ class InactiveMemberSubmissionTest extends TestCase
         string $route, string $table, array $payload
     ): void {
         $member = $this->createUser(1);
+        $payload['user_id'] = $member->id;
         $this->actingAs($member)->from('/home')->post(route($route), $payload)
             ->assertRedirect()->assertSessionHasNoErrors();
         $this->assertDatabaseHas($table, ['user_id' => $member->id]);
@@ -44,7 +46,8 @@ class InactiveMemberSubmissionTest extends TestCase
     ): void {
         $member = $this->createUser(1, active: false);
         $admin = $this->createUser(2, superAdmin: true);
-        $this->actingAs($admin)->from(route('user', $member));
+        $payload['user_id'] = $member->id;
+        $this->actingAs($admin)->from('/home');
 
         $this->post(route($route), $payload)->assertForbidden();
         $this->assertDatabaseCount($table, 0);
@@ -58,12 +61,48 @@ class InactiveMemberSubmissionTest extends TestCase
         $this->assertDatabaseCount($table, 1);
     }
 
-    public function test_active_member_cannot_submit_for_another_active_member(): void
+    #[DataProvider('submissions')]
+    public function test_active_member_cannot_submit_for_another_active_member(
+        string $route, string $table, array $payload
+    ): void
     {
         $member = $this->createUser(1);
         $other = $this->createUser(2);
-        $this->actingAs($member)->from(route('user', $other))
-            ->post(route('loan_create'), ['loan' => 500])->assertForbidden();
+        $this->actingAs($member)->from('/home')
+            ->post(route($route), $payload + ['user_id' => $other->id])->assertForbidden();
+        $this->assertDatabaseCount($table, 0);
+    }
+
+    #[DataProvider('submissions')]
+    public function test_a_form_targets_its_displayed_member_after_another_account_is_opened(
+        string $route, string $table, array $payload
+    ): void {
+        $member = $this->createUser(1);
+        $other = $this->createUser(2);
+        $this->actingAs($this->createUser(3, superAdmin: true));
+
+        $page = $this->get(route('user', $member))->assertOk();
+        $document = HTMLDocument::createFromString($page->getContent(), LIBXML_NOERROR);
+        $selector = 'form[action="'.route($route).'"]';
+        if (isset($payload['type'])) {
+            $selector .= ':has(input[name="type"][value="'.$payload['type'].'"])';
+        }
+        $target = $document->querySelector($selector.' input[type="hidden"][name="user_id"]');
+        $this->assertNotNull($target);
+        $this->assertSame((string) $member->id, $target->getAttribute('value'));
+
+        $this->get(route('user', $other))->assertOk();
+        $this->post(route($route), $payload + ['user_id' => $target->getAttribute('value')])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertDatabaseHas($table, ['user_id' => $member->id]);
+        $this->assertDatabaseCount($table, 1);
+    }
+
+    public function test_a_submission_without_an_account_cannot_use_the_previous_page_as_its_target(): void
+    {
+        $member = $this->createUser(1);
+        $this->actingAs($this->createUser(2, superAdmin: true))->from(route('user', $member))
+            ->post(route('loan_create'), ['loan' => 500])->assertSessionHasErrors('user_id');
         $this->assertDatabaseCount('loans', 0);
     }
 

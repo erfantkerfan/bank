@@ -12,16 +12,17 @@ class EnsureActiveAccount
 {
     public function handle(Request $request, Closure $next): Response
     {
+        $data = $request->validate(['user_id' => 'required|integer|min:1']);
+        $accountId = (int) $data['user_id'];
+
         // Keep account status stable until the submission has been saved.
-        return DB::transaction(function () use ($request, $next) {
+        return DB::transaction(function () use ($request, $next, $accountId) {
             $actor = User::query()->sharedLock()->findOrFail($request->user()->id);
             abort_unless($actor->active == 1, 403);
 
             $account = $actor;
-            $accountId = basename(url()->previousPath('/home'));
-            if ($accountId !== 'home' && $accountId !== (string) $actor->id) {
+            if ($accountId !== (int) $actor->id) {
                 abort_unless($actor->is_super_admin == 1, 403);
-                abort_unless(ctype_digit($accountId), 404);
                 $account = User::query()->sharedLock()->findOrFail($accountId);
                 abort_unless($account->active == 1, 403);
             }

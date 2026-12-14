@@ -112,6 +112,7 @@
                         <div class="panel-body bg-success">
                             <form class="form" method="POST" action="{{ route('payment_create') }}">
                                 {{ csrf_field() }}
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
 
                                 <div class="form-group{{ $errors->has('payment') ? ' has-error' : '' }}">
                                     <label for="payment" class="control-label">:افزایش سرمایه</label>
@@ -250,6 +251,7 @@
                         <div class="panel-body bg-success">
                             <form class="form" method="POST" action="{{ route('loan_create') }}">
                                 {{ csrf_field() }}
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
 
                                 <div class="form-group{{ $errors->has('loan') ? ' has-error' : '' }}">
                                     <label for="loan" class="control-label">
@@ -378,6 +380,7 @@
                                         <div style="font-family:'Font'" class="modal-body">
                                             <form class="form" method="POST" action="{{ route('request_create') }}">
                                                 {{ csrf_field() }}
+                                                <input type="hidden" name="user_id" value="{{ $user->id }}">
 
                                                 <div class="form-group{{ $errors->has('fee') ? ' has-error' : '' }}">
                                                     <label for="fee" class="control-label">
@@ -455,6 +458,7 @@
                                         <div style="font-family:'Font'" class="modal-body">
                                             <form class="form" method="POST" action="{{ route('request_create') }}">
                                                 {{ csrf_field() }}
+                                                <input type="hidden" name="user_id" value="{{ $user->id }}">
 
                                                 <div dir="rtl">
                                                     متن درخواست:

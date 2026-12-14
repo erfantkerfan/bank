@@ -46,33 +46,43 @@
                     @guest
                         <li><a href="{{ route('login') }}">ورود</a></li>
                     @else
-                        @if (Auth::user()->is_admin==1)
+                        @if (Auth::user()->is_admin == 1 || Auth::user()->is_super_admin == 1)
                             <li class="dropdown">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">
                                     ابزارها <span class="caret"></span>
                                 </a>
-                            <ul class="dropdown-menu">
+                                <ul class="dropdown-menu">
+                                    @if (Auth::user()->is_admin == 1)
+                                        <li class="text-center">
+                                            <a href="{{ route('notification') }}">اعلان ها</a>
 
-                                <li class="text-center">
+                                            <a href="{{ route('config') }}">تماس با ما و قوانین</a>
 
-                                    <a href="{{ route('notification') }}">اعلان ها</a>
+                                            <a href="{{ route('slider') }}">اسلایدر</a>
 
-                                    <a href="{{ route('config') }}">تماس با ما و قوانین</a>
+                                            <a href="{{ route('expense') }}">هزینه های صندوق</a>
 
-                                    <a href="{{ route('slider') }}">اسلایدر</a>
+                                            <a href="{{ route('register') }}">ثبت اطلاعات عضو</a>
 
-                                    <a href="{{ route('expense') }}">هزینه های صندوق</a>
-
-                                    <a href="{{ route('register') }}">ثبت اطلاعات عضو</a>
-
-                                    <a href="{{ route('database') }}" onclick="return confirm('آیا از دانلود دیتابیس اطمینان دارید؟')" >
-                                        <span class="glyphicon glyphicon-download-alt"></span>
-                                        دانلود دیتابیس
-                                    </a>
-
-                                </li>
-                            </ul>
-
+                                            <a href="{{ route('database') }}" onclick="return confirm('آیا از دانلود دیتابیس اطمینان دارید؟')" >
+                                                <span class="glyphicon glyphicon-download-alt"></span>
+                                                دانلود دیتابیس
+                                            </a>
+                                        </li>
+                                    @endif
+                                    @if (Auth::user()->is_super_admin == 1)
+                                        <li class="text-center">
+                                            <form method="POST" action="{{ route('unverified') }}"
+                                                  onsubmit="return confirm('فرآیند به طور اتوماتیک هر ساعت انجام می‌شود. دستی انجام شود؟')">
+                                                @csrf
+                                                <button type="submit" class="btn btn-link">تایید تراکنش های زرین پال</button>
+                                            </form>
+                                        </li>
+                                    @endif
+                                </ul>
+                            </li>
+                        @endif
+                        @if (Auth::user()->is_admin==1)
                             <li>
                                 <a href="{{ route('request') }}">
                                     <div class="badge">
@@ -186,14 +196,6 @@
                                     <a href="#">{{Str::before(Verta::now(),' ')}}:امروز<span class="glyphicon glyphicon-time"></span></a>
 
                                     <a href="#">{{Request::getClientIp()}}:IP<span class="glyphicon glyphicon-map-marker"></span></a>
-
-                                    @if (Auth::user()->is_super_admin == 1)
-                                        <form method="POST" action="{{ route('unverified') }}"
-                                              onsubmit="return confirm('فرآیند به طور اتوماتیک هر ساعت انجام می‌شود. دستی انجام شود؟')">
-                                            @csrf
-                                            <button type="submit" class="btn btn-link">تایید تراکنش های زرین پال</button>
-                                        </form>
-                                    @endif
 
                                     <a href="{{route('setpassword_form')}}" style="color: green">تغییر رمز عبور</a>
 

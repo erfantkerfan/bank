@@ -7,6 +7,7 @@ use App\Onlinepayment;
 use App\Payment;
 use App\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class RecordDeletionTest extends TestCase
@@ -79,6 +80,46 @@ class RecordDeletionTest extends TestCase
         $this->assertSoftDeleted($this->loan);
         $this->assertSoftDeleted($this->payment);
         $this->assertSoftDeleted($this->receipt);
+    }
+
+    #[TestWith([-1])]
+    #[TestWith([0])]
+    public function test_only_a_super_admin_can_delete_an_approved_member_request(int $type): void
+    {
+        $owner = auth()->user();
+        $request = $owner->request()->create(['type' => $type, 'date_time' => '1405-01-01']);
+        $superAdmin = $this->createUser(2, true);
+        $this->actingAs($superAdmin)->post(route('request_confirm', $request))->assertRedirect();
+        $this->assertEquals(1, $request->refresh()->is_proved);
+
+        $url = route('request_delete', $request);
+        $this->actingAs($owner)->delete($url)->assertForbidden();
+        $this->assertNotSoftDeleted($request);
+
+        $owner->update(['is_admin' => true]);
+        $this->get(route('user', $owner))->assertOk()->assertDontSee('action="'.$url.'"', false);
+        $this->delete($url)->assertForbidden();
+        $this->assertNotSoftDeleted($request);
+
+        $this->actingAs($superAdmin)->delete($url)->assertRedirect();
+        $this->assertSoftDeleted($request);
+    }
+
+    #[TestWith([-1])]
+    #[TestWith([0])]
+    public function test_only_the_owner_or_a_super_admin_can_remove_a_pending_request(int $type): void
+    {
+        $owner = auth()->user();
+        $request = $owner->request()->create(['type' => $type, 'date_time' => '1405-01-01']);
+        $url = route('request_delete', $request);
+
+        $this->actingAs($this->createUser(2))->delete($url)->assertForbidden();
+        $this->assertNotSoftDeleted($request);
+        $this->actingAs($owner)->delete($url)->assertRedirect();
+        $this->assertSoftDeleted($request);
+
+        $this->actingAs($this->createUser(3, true))->post(route('request_confirm', $request))->assertNotFound();
+        $this->assertEquals(0, $request->refresh()->is_proved);
     }
 
     private function createUser(int $accountNumber, bool $superAdmin = false): User

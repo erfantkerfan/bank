@@ -896,8 +896,12 @@
                                             @endif
                                         </th>
                                         <th class="text-center small">
-                                            <x-delete-button :action="route('request_delete', $request->id)"
-                                                confirm="آیا از حذف درخواست اطمینان دارید؟" />
+                                            @can('delete', $request)
+                                                <x-delete-button :action="route('request_delete', $request->id)"
+                                                    confirm="آیا از حذف درخواست اطمینان دارید؟" />
+                                            @else
+                                                ممکن نیست
+                                            @endcan
                                         </th>
                                         <th class="text-center small">
                                             <a href="{{ route('request_edit',['id'=>$request->id]) }}">

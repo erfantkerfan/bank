@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class RequestController extends Controller
 {
@@ -17,10 +17,12 @@ class RequestController extends Controller
 
     public function confirm($id)
     {
-        $request = \App\Request::query()->findOrFail($id);
-        $request->is_proved = 1;
-        $request->proved_by = auth()->user()->l_name;
-        $request->save();
+        DB::transaction(function () use ($id) {
+            $request = \App\Request::query()->lockForUpdate()->findOrFail($id);
+            $request->is_proved = 1;
+            $request->proved_by = auth()->user()->l_name;
+            $request->save();
+        });
 
         return redirect()->back();
     }
@@ -55,11 +57,12 @@ class RequestController extends Controller
 
     public function delete($id)
     {
-        $request = \App\Request::query()->findOrFail($id);
-        if (auth()->user()->is_super_admin != 1 && $request->user_id != auth()->id()) {
-            abort(403);
-        }
-        $request->delete();
+        DB::transaction(function () use ($id) {
+            $request = \App\Request::query()->lockForUpdate()->findOrFail($id);
+            $this->authorize('delete', $request);
+            $request->delete();
+        });
+
         return redirect()->back();
     }
 

@@ -16,14 +16,7 @@ class TransactionsExport implements FromView, WithEvents, ShouldAutoSize, WithSt
 {
     public function view(): View
     {
-        $users = User::orderBy('acc_id')->get();
-        foreach ($users as $user){
-            $user->summary = $user->summary();
-            $user->summary->debt_all = $user->summary->debt + $user->summary->debt_force;
-        }
-        if (request()->has('sort')){
-            $users = $users->sortByDesc('summary.'.request()->input('sort'));
-        }
+        $users = User::transactionReport(request()->input('sort'));
         $date = Verta::now();
         return view('export.admin_transaction', compact('users', 'date'));
     }

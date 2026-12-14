@@ -53,7 +53,7 @@ class User extends Authenticatable
 
     public function Payment()
     {
-        return $this->hasMany(Payment::class)->orderBy('date_time','desc');
+        return $this->hasMany(Payment::class)->orderByDesc('date_time')->orderBy('id');
     }
 
     public function recentPayments()
@@ -61,10 +61,55 @@ class User extends Authenticatable
         return $this->hasMany(Payment::class)->Proved()->where('date_time', '>', new Verta('-30 day'))->orderBy('date_time','desc');
     }
 
+    public function paymentHistoryPage($approvedCapital)
+    {
+        $payments = $this->Payment()->paginate(12, ['*'], 'payments');
+        $balance = $approvedCapital;
+        if ($payments->currentPage() > 1 && $payments->isNotEmpty()) {
+            $first = $payments->first();
+            // With equal timestamps, payments with higher IDs appear later in the list.
+            $balance = $this->Payment()->proved()->reorder()
+                ->where(function ($query) use ($first) {
+                    $query->where('date_time', '<', $first->date_time)
+                        ->orWhere(fn ($sameDate) => $sameDate->where('date_time', $first->date_time)
+                            ->where('id', '>=', $first->id));
+                })->sum('payment');
+        }
+
+        foreach ($payments as $payment) {
+            $payment->sum = $payment->payment_cost + $payment->loan_payment_force + $payment->loan_payment + $payment->payment;
+            $payment->momentary = $balance;
+            if ($payment->is_proved) {
+                $balance -= $payment->payment;
+            }
+        }
+
+        return $payments;
+    }
+
+    public static function transactionReport(?string $sort = null): Collection
+    {
+        $paymentTotals = Payment::approvedTotals()->addSelect('user_id')->groupBy('user_id');
+        $users = self::leftJoinSub($paymentTotals, 'totals', 'totals.user_id', '=', 'users.id')
+            ->orderBy('users.acc_id')
+            ->get(['users.id', 'users.acc_id', 'users.f_name', 'users.l_name', 'totals.*']);
+        $loansByUser = Loan::proved()->whereIn('user_id', self::select('id'))
+            ->orderByDesc('date_time')->orderBy('id')->toBase()
+            ->get(['user_id', 'loan', 'force'])->groupBy('user_id');
+
+        $emptyLoans = collect();
+        foreach ($users as $user) {
+            $summary = $user->summary(collect([$user]), $loansByUser->get($user->id, $emptyLoans));
+            $summary->debt_all = $summary->debt + $summary->debt_force;
+            $user->summary = $summary;
+        }
+
+        return $sort === null ? $users : $users->sortByDesc('summary.'.$sort);
+    }
+
     public function summary(?Collection $provedPayments = null, ?Collection $provedLoans = null)
     {
-        $provedPayments ??= $this->Payment()->proved()->reorder()->toBase()
-            ->get(['payment', 'payment_cost', 'delay', 'loan_payment', 'loan_payment_force']);
+        $provedPayments ??= $this->Payment()->approvedTotals()->reorder()->toBase()->get();
         $provedLoans ??= $this->Loan()->proved()->orderBy('id')->toBase()->get(['loan', 'force']);
         $notForceProvedLoans = $provedLoans->where('force', 0);
         $forceProvedLoans = $provedLoans->where('force', 1);

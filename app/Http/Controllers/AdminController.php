@@ -15,7 +15,9 @@ class AdminController extends Controller
 {
     public function index(Request $request)
     {
-        $users = User::orderBy($request->sort ? $request->sort : 'acc_id', $request->sort_order ? $request->sort_order : 'asc')->get();
+        $users = User::orderBy($request->sort ?: 'acc_id', $request->sort_order ?: 'asc')->get([
+            'id', 'acc_id', 'username', 'f_name', 'l_name', 'active', 'is_admin', 'is_super_admin', 'relation', 'new_login',
+        ]);
         $all_payment_summary = Payment::all_payment_summary();
         $all_loan_summary = Loan::all_loan_summary();
         return view('admin_panel', compact('users', 'all_payment_summary', 'all_loan_summary'));
@@ -37,59 +39,17 @@ class AdminController extends Controller
 
     public function transaction(Request $request)
     {
-        $paymentColumns = ['payment', 'payment_cost', 'delay', 'loan_payment', 'loan_payment_force'];
-        $userQuery = User::orderBy('acc_id');
-        foreach ($paymentColumns as $column) {
-            $userQuery->withSum(['Payment as '.$column => fn ($query) => $query->proved()], $column);
-        }
-        $users = $userQuery->get();
-        $loansByUser = Loan::proved()->whereIn('user_id', User::select('id'))
-            ->orderByDesc('date_time')->orderBy('id')->toBase()
-            ->get(['user_id', 'loan', 'force'])->groupBy('user_id');
-        $emptyRows = collect();
-        foreach ($users as $user) {
-            /**@var User $user*/
-            $user->summary = $user->summary(
-                collect([$user->only($paymentColumns)]),
-                $loansByUser->get($user->id, $emptyRows)
-            );
-            $user->summary->debt_all = $user->summary->debt + $user->summary->debt_force;
-        }
-        if ($request->has('sort')) {
-            $users = $users->sortByDesc('summary.' . $request->sort);
-        }
+        $users = User::transactionReport($request->input('sort'));
         return view('admin_transaction', compact('users'));
     }
 
     public function user($id)
     {
         $user = User::query()->findOrFail($id);
-        $next_user_acc_id = User::where('acc_id', '>', $user->acc_id)->min('acc_id');
-        $next_user = null;
-        if (!is_null($next_user_acc_id)) {
-            $next_user = User::where('acc_id', '=', $next_user_acc_id)->first()->id;
-        }
-        $previous_user_acc_id = User::where('acc_id', '<', $user->acc_id)->max('acc_id');
-        $previous_user = null;
-        if (!is_null($previous_user_acc_id)) {
-            $previous_user = User::where('acc_id', '=', $previous_user_acc_id)->first()->id;
-        }
+        $next_user = User::where('acc_id', '>', $user->acc_id)->orderBy('acc_id')->value('id');
+        $previous_user = User::where('acc_id', '<', $user->acc_id)->orderByDesc('acc_id')->value('id');
         $summary = $user->summary();
-        $payments = $user->Payment()->get();
-        $tote = $summary->payments;
-        $sum = 0;
-        $momentary = null;
-        foreach ($payments as $payment) {
-            $payment->sum = $payment->payment_cost + $payment->loan_payment_force + $payment->loan_payment + $payment->payment;
-            $momentary[$payment->id] = $tote - $sum;
-            $sum = ($payment->is_proved ? $payment->payment : 0) + $sum;
-        }
-        $payments = $user->Payment()->paginate(12, ['*'], 'payments');
-        foreach ($payments as $payment) {
-            $payment->sum = $payment->payment_cost + $payment->loan_payment_force + $payment->loan_payment + $payment->payment;
-            $payment -> momentary = $momentary[$payment->id];
-        }
-
+        $payments = $user->paymentHistoryPage($summary->payments);
         Controller::NumberFormat($payments);
 
         $loans = $user->Loan()->OrderByDesc('date_time')->paginate(12, ['*'], 'loans');
@@ -98,15 +58,13 @@ class AdminController extends Controller
         $loans_archive = $user->Loan()->onlyTrashed()->OrderByDesc('date_time')->paginate(12, ['*'], 'loans_archive');
         Controller::NumberFormat($loans_archive);
 
-        $summary = User::query()->findOrFail($id)->summary();
-
         $requests = $user->request()->get();
         Controller::NumberFormat($requests);
 
         $permission = 1;
 
         return view('home', compact('user', 'payments', 'summary', 'loans', 'permission', 'requests',
-            'next_user', 'previous_user', 'momentary', 'loans_archive'));
+            'next_user', 'previous_user', 'loans_archive'));
     }
 
     public function unproved1()

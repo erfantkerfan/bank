@@ -14,9 +14,15 @@ class ExpenseController extends Controller
     {
         $expenses = Expense::with('user')->OrderByDesc('date_time')->paginate(20);
         Controller::NumberFormat($expenses);
-        $expense = Expense::all()->sum('expense');
+        $expense = Expense::sum('expense');
         $payments_cost = Payment::proved()->sum('payment_cost');
-        $users = User::withSum(['Payment as payments_cost' => fn ($query) => $query->proved()], 'payment_cost')->get();
+        $memberFees = Payment::proved()->select('user_id')->selectColumnSum('payment_cost', 'payments_cost')
+            ->groupBy('user_id');
+        $users = User::leftJoinSub($memberFees, 'fees', 'fees.user_id', '=', 'users.id')
+            ->orderBy('users.id')->get([
+                'users.id', 'users.acc_id', 'users.f_name', 'users.l_name', 'users.username',
+                'users.relation', 'users.new_login', 'fees.payments_cost',
+            ]);
 
         return view('expense', compact('expenses', 'expense', 'payments_cost', 'users'));
     }

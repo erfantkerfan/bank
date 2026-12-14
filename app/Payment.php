@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Concerns\SelectsColumnSums;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 class Payment extends Model
 {
     use SoftDeletes;
+    use SelectsColumnSums;
 
     public const PAYMENT_TO_SCORE_DIVISOR = 10000000; // 1 Millions Tomans equal 1 point
 
@@ -29,17 +31,20 @@ class Payment extends Model
 
     public static function all_payment_summary()
     {
-        $all_payment_summary['payments_p']= self::where('is_proved','=','1')->sum('payment');
-        $all_payment_summary['payments_np']= self::where('is_proved','=','0')->sum('payment');
-        $all_payment_summary['payments_cost_np']= self::where('is_proved','=','0')->sum('payment_cost');
-        $all_payment_summary['loan_payments_p']= self::where('is_proved','=','1')->sum('loan_payment');
-        $all_payment_summary['loan_payments_np']= self::where('is_proved','=','0')->sum('loan_payment');#
-        $all_payment_summary['loan_payments_force_p']= self::where('is_proved','=','1')->sum('loan_payment_force');
-        $all_payment_summary['loan_payments_force_np']= self::where('is_proved','=','0')->sum('loan_payment_force');#
+        $totals = self::select('is_proved')->withTotals(['payment', 'payment_cost', 'loan_payment', 'loan_payment_force'])
+            ->groupBy('is_proved')->toBase()->get()->keyBy('is_proved');
+        $approved = $totals->get(1);
+        $pending = $totals->get(0);
 
-        $all_payment_summary=(object)$all_payment_summary;
-
-        return $all_payment_summary;
+        return (object) [
+            'payments_p' => $approved->payment ?? 0,
+            'payments_np' => $pending->payment ?? 0,
+            'payments_cost_np' => $pending->payment_cost ?? 0,
+            'loan_payments_p' => $approved->loan_payment ?? 0,
+            'loan_payments_np' => $pending->loan_payment ?? 0,
+            'loan_payments_force_p' => $approved->loan_payment_force ?? 0,
+            'loan_payments_force_np' => $pending->loan_payment_force ?? 0,
+        ];
     }
 
     public function onlinepayment()
@@ -51,5 +56,19 @@ class Payment extends Model
     public function scopeProved(Builder $builder): Builder
     {
         return $builder->where('is_proved', '=', '1');
+    }
+
+    public function scopeWithTotals(Builder $query, array $columns): Builder
+    {
+        foreach ($columns as $column) {
+            $query->selectColumnSum($column);
+        }
+
+        return $query;
+    }
+
+    public function scopeApprovedTotals(Builder $query): Builder
+    {
+        return $query->proved()->withTotals(['payment', 'payment_cost', 'delay', 'loan_payment', 'loan_payment_force']);
     }
 }

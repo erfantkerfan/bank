@@ -12,7 +12,7 @@
 
                         <div class="form-group col-md-1">
                             <div>
-                                <button type="submit" class="btn btn-primary">
+                                <button type="submit" class="btn btn-primary text-nowrap">
                                     نشر اعلان
                                 </button>
                             </div>

@@ -5,7 +5,7 @@
         "build": "vite build"
     },
     "devDependencies": {
-        "axios": "^1.20",
+        "axios": "^1.22",
         "bootstrap-icons": "1.13.2",
         "chokidar": "^3.5.2",
         "laravel-vite-plugin": "^3.1.3",
